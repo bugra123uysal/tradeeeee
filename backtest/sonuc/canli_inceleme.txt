@@ -1,0 +1,394 @@
+CANLI SİNYAL İNCELEMESİ — 2026-11-09 … 2026-11-27 · 14 işlem günü
+Net % (maliyet %0.7) · yarısı +%5, kalanı +%20, kapanış stopu −%8, 16:00
+
+Sinyal: 904 (TV 305, Python 599) · dolan 246 · canlıda GİR bildirimi 76 · simülasyonda GİR 58
+
+1) GRUPLAR
+  dolan hepsi                        n= 246  ort  -0.88  medyan  -0.70  kârlı % 48  toplam  -215.6  hedef % 12  stop % 37
+  GİR (tüm seçim geçti)              n=  58  ort  +1.65  medyan  +1.86  kârlı % 64  toplam   +95.9  hedef %  7  stop % 10
+  ALMA (seçime takıldı)              n= 188  ort  -1.66  medyan  -2.26  kârlı % 43  toplam  -311.5  hedef % 14  stop % 45
+    ALMA: geri çekilme               n=  32  ort  +0.59  medyan  +1.61  kârlı % 56  toplam   +19.0  hedef %  9  stop % 22
+    ALMA: sert geri                  n=  26  ort  +0.30  medyan  +0.92  kârlı % 62  toplam    +7.9  hedef %  4  stop % 19
+    ALMA: sinyal 04                  n=   7  ort  -0.94  medyan  -3.17  kârlı % 43  toplam    -6.6  hedef % 43  stop % 57
+    ALMA: sinyal 05                  n=   3  ort  -3.74  medyan  -7.01  kârlı % 33  toplam   -11.2  hedef %  0  stop % 67
+    ALMA: sinyal 06                  n=   5  ort  -6.93  medyan  -9.03  kârlı %  0  toplam   -34.7  hedef %  0  stop %100
+    ALMA: sinyal 07                  n=   9  ort  -0.13  medyan  -2.23  kârlı % 33  toplam    -1.2  hedef % 33  stop % 67
+    ALMA: sinyal 08                  n=   5  ort  +3.58  medyan  +5.14  kârlı % 80  toplam   +17.9  hedef % 40  stop % 20
+    ALMA: sinyal 09                  n=  24  ort  -0.54  medyan  -0.61  kârlı % 46  toplam   -13.0  hedef %  8  stop % 33
+    ALMA: sinyal 10                  n=   4  ort  -4.79  medyan  -5.55  kârlı % 25  toplam   -19.2  hedef %  0  stop % 75
+    ALMA: sinyalde gün               n=  73  ort  -3.71  medyan  -4.13  kârlı % 33  toplam  -270.6  hedef % 16  stop % 60
+  GİR · TV alarmı                    n=   2  ort  -4.12  medyan  -4.12  kârlı %  0  toplam    -8.2  hedef %  0  stop %  0
+  GİR · Python taraması              n=  56  ort  +1.86  medyan  +1.95  kârlı % 66  toplam  +104.2  hedef %  7  stop % 11
+  GİR · canlıda bildirim gitti       n=  40  ort  +0.96  medyan  +1.37  kârlı % 60  toplam   +38.3  hedef %  8  stop % 15
+  GİR · simülasyonda var, canlıda yok n=  18  ort  +3.20  medyan  +2.53  kârlı % 72  toplam   +57.6  hedef %  6  stop %  0
+
+Gün gün GİR:
+  2026-11-09                         n=   6  ort  +3.20  medyan  +1.89  kârlı % 83  toplam   +19.2  hedef %  0  stop %  0
+  2026-11-10                         n=   2  ort  +1.96  medyan  +1.96  kârlı %100  toplam    +3.9  hedef %  0  stop %  0
+  2026-11-11                         n=   8  ort  +0.29  medyan  +1.09  kârlı % 62  toplam    +2.3  hedef % 12  stop % 12
+  2026-11-12                         n=   1  ort  -2.27  medyan  -2.27  kârlı %  0  toplam    -2.3  hedef %  0  stop %  0
+  2026-11-13                         n=   2  ort  -0.06  medyan  -0.06  kârlı % 50  toplam    -0.1  hedef %  0  stop %  0
+  2026-11-16                         n=   5  ort  -2.34  medyan  -2.42  kârlı % 20  toplam   -11.7  hedef %  0  stop % 20
+  2026-11-17                         n=   5  ort  -0.95  medyan  -2.06  kârlı % 20  toplam    -4.8  hedef %  0  stop %  0
+  2026-11-18                         n=   8  ort  +0.03  medyan  +0.32  kârlı % 50  toplam    +0.3  hedef %  0  stop % 38
+  2026-11-19                         n=   2  ort  +0.33  medyan  +0.33  kârlı % 50  toplam    +0.7  hedef %  0  stop % 50
+  2026-11-20                         n=   7  ort  +6.44  medyan  +5.75  kârlı %100  toplam   +45.1  hedef % 29  stop %  0
+  2026-11-23                         n=   5  ort  +2.25  medyan  +3.02  kârlı % 80  toplam   +11.3  hedef %  0  stop %  0
+  2026-11-24                         n=   4  ort  +2.12  medyan  +2.60  kârlı % 75  toplam    +8.5  hedef %  0  stop %  0
+  2026-11-27                         n=   3  ort  +7.87  medyan  +7.09  kârlı %100  toplam   +23.6  hedef % 33  stop %  0
+
+2) KAZANAN vs KAYBEDEN (GİR'ler, medyanlar)
+  özellik                         kazanan medyan  kaybeden medyan   fark
+  saat (NY)                                13.50            12.53   
+  gün % (sinyal)                           12.50            10.20   
+  dün %                                    -4.29             0.00   ◀
+  premarket %                               0.00             0.06   ◀
+  fiyat $                                   1.25             1.12   
+  5 dk ivme %                               4.85             3.30   
+  30 dk ivme %                              9.57             6.98   
+  hacim / 30 mum                            1.40             1.95   
+  30 dk $M                                  0.06             0.04   
+  gün $M (sinyale kadar)                    0.12             0.10   
+  VWAP uzaklık %                            7.38             5.49   
+  EMA50 uzaklık %                           7.77             5.30   
+  ADX                                      20.39            22.83   
+  ATR %                                     1.68             1.20   
+  BB genişlik %                             9.97             8.03   
+  gün tepesine %                           -0.49            -0.25   ◀
+  RSI sinyal                               65.80            65.58   
+  sinyal mumu üst fitil                     0.00             0.00   
+  son 10 mum ort. aralık %                  0.76             0.45   ◀
+  dolum süresi dk                          14.00            19.00   
+  geri çekilme kırmızı oranı                0.00             0.20   ◀
+  dolum öncesi koşu %                       0.00             0.00   
+  geri çekilme hacmi / sinyal               0.71             0.36   ◀
+  RSI dolum                                56.71            54.25   
+  dolum EMA50 uzaklık %                     0.53            -1.16   ◀
+
+3) KAZANAN vs KAYBEDEN (dolan hepsi, medyanlar)
+  özellik                         kazanan medyan  kaybeden medyan   fark
+  saat (NY)                                12.24             9.53   
+  gün % (sinyal)                           13.54            15.72   
+  dün %                                    -1.64            -3.12   ◀
+  premarket %                               2.33             4.49   ◀
+  fiyat $                                   1.25             1.09   
+  5 dk ivme %                               4.63             6.76   
+  30 dk ivme %                              8.91             9.89   
+  hacim / 30 mum                            2.92             6.29   ◀
+  30 dk $M                                  0.09             0.12   
+  gün $M (sinyale kadar)                    0.18             0.28   
+  VWAP uzaklık %                            6.12             6.29   
+  EMA50 uzaklık %                           7.12             8.35   
+  ADX                                      20.60            23.76   
+  ATR %                                     1.84             2.19   
+  BB genişlik %                            10.61            12.30   
+  gün tepesine %                           -0.96            -1.64   ◀
+  RSI sinyal                               65.71            68.76   
+  sinyal mumu üst fitil                     0.00             0.08   ◀
+  son 10 mum ort. aralık %                  1.02             1.80   ◀
+  dolum süresi dk                           7.50             4.00   ◀
+  geri çekilme kırmızı oranı                0.33             0.50   
+  dolum öncesi koşu %                       0.00             0.00   
+  geri çekilme hacmi / sinyal               0.83             0.82   
+  RSI dolum                                57.29            60.37   
+  dolum EMA50 uzaklık %                     0.51             1.26   ◀
+
+4) DİLİMLER — GİR
+  saat (NY)
+    (11.499, 12.183]         n= 16  ort  -0.13  kârlı % 44  toplam    -2.1
+    (12.183, 13.108]         n= 13  ort  +0.53  kârlı % 69  toplam    +6.9
+    (13.108, 14.375]         n= 14  ort  +2.87  kârlı % 64  toplam   +40.2
+    (14.375, 15.833]         n= 15  ort  +3.40  kârlı % 80  toplam   +51.0
+  gün % (sinyal)
+    (-0.252, 9.175]          n= 15  ort  -0.65  kârlı % 40  toplam    -9.8
+    (9.175, 11.42]           n= 14  ort  +3.14  kârlı % 64  toplam   +43.9
+    (11.42, 14.268]          n= 14  ort  +0.64  kârlı % 71  toplam    +8.9
+    (14.268, 19.931]         n= 15  ort  +3.53  kârlı % 80  toplam   +52.9
+  dün %
+    (-55.114, -8.761]        n= 15  ort  +2.81  kârlı % 67  toplam   +42.1
+    (-8.761, -2.498]         n= 14  ort  +2.03  kârlı % 79  toplam   +28.5
+    (-2.498, 5.609]          n= 14  ort  +1.53  kârlı % 57  toplam   +21.4
+    (5.609, 46.077]          n= 15  ort  +0.26  kârlı % 53  toplam    +4.0
+  premarket %
+    (-5.424, -1.683]         n= 12  ort  +2.26  kârlı % 58  toplam   +27.2
+    (-1.683, 0.00556]        n= 12  ort  +1.87  kârlı % 67  toplam   +22.4
+    (0.00556, 3.586]         n= 12  ort  +2.55  kârlı % 67  toplam   +30.6
+    (3.586, 10.862]          n= 12  ort  +0.22  kârlı % 50  toplam    +2.6
+  fiyat $
+    (0.232, 0.533]           n= 15  ort  +2.53  kârlı % 67  toplam   +38.0
+    (0.533, 1.224]           n= 14  ort  +1.15  kârlı % 57  toplam   +16.1
+    (1.224, 2.125]           n= 14  ort  +1.23  kârlı % 50  toplam   +17.3
+    (2.125, 9.935]           n= 15  ort  +1.64  kârlı % 80  toplam   +24.6
+  5 dk ivme %
+    (-0.836, 2.791]          n= 15  ort  +1.99  kârlı % 60  toplam   +29.9
+    (2.791, 4.225]           n= 14  ort  +0.12  kârlı % 50  toplam    +1.7
+    (4.225, 6.63]            n= 14  ort  +1.00  kârlı % 64  toplam   +14.0
+    (6.63, 16.455]           n= 15  ort  +3.36  kârlı % 80  toplam   +50.4
+  30 dk ivme %
+    (-1.932, 5.188]          n= 15  ort  +0.73  kârlı % 53  toplam   +11.0
+    (5.188, 8.168]           n= 14  ort  +0.69  kârlı % 50  toplam    +9.6
+    (8.168, 12.419]          n= 14  ort  +2.86  kârlı % 86  toplam   +40.0
+    (12.419, 39.385]         n= 15  ort  +2.35  kârlı % 67  toplam   +35.3
+  hacim / 30 mum
+    (0.113, 0.789]           n= 15  ort  +3.71  kârlı % 87  toplam   +55.6
+    (0.789, 1.915]           n= 14  ort  -0.64  kârlı % 43  toplam    -8.9
+    (1.915, 5.609]           n= 14  ort  +1.85  kârlı % 71  toplam   +25.9
+    (5.609, 57.845]          n= 15  ort  +1.55  kârlı % 53  toplam   +23.3
+  30 dk $M
+    (0.0098, 0.0287]         n= 15  ort  +0.97  kârlı % 53  toplam   +14.5
+    (0.0287, 0.0441]         n= 14  ort  -0.22  kârlı % 50  toplam    -3.1
+    (0.0441, 0.0867]         n= 14  ort  +2.42  kârlı % 79  toplam   +33.9
+    (0.0867, 0.495]          n= 15  ort  +3.37  kârlı % 73  toplam   +50.6
+  gün $M (sinyale kadar)
+    (0.00455, 0.0396]        n= 15  ort  +0.26  kârlı % 60  toplam    +3.9
+    (0.0396, 0.109]          n= 14  ort  +0.43  kârlı % 57  toplam    +6.0
+    (0.109, 0.244]           n= 14  ort  +4.78  kârlı % 79  toplam   +66.9
+    (0.244, 4.198]           n= 15  ort  +1.28  kârlı % 60  toplam   +19.2
+  VWAP uzaklık %
+    (1.235, 4.937]           n= 15  ort  -1.18  kârlı % 40  toplam   -17.7
+    (4.937, 7.026]           n= 14  ort  +3.08  kârlı % 64  toplam   +43.2
+    (7.026, 8.948]           n= 14  ort  +1.53  kârlı % 64  toplam   +21.4
+    (8.948, 32.172]          n= 15  ort  +3.27  kârlı % 87  toplam   +49.1
+  EMA50 uzaklık %
+    (1.8590000000000002, 4.638] n= 15  ort  +0.79  kârlı % 47  toplam   +11.9
+    (4.638, 6.876]           n= 14  ort  +1.05  kârlı % 57  toplam   +14.7
+    (6.876, 8.909]           n= 14  ort  +1.41  kârlı % 71  toplam   +19.8
+    (8.909, 28.977]          n= 15  ort  +3.30  kârlı % 80  toplam   +49.6
+  ADX
+    (8.073, 13.784]          n= 15  ort  +1.33  kârlı % 53  toplam   +19.9
+    (13.784, 22.499]         n= 14  ort  +4.08  kârlı % 86  toplam   +57.1
+    (22.499, 26.472]         n= 14  ort  +2.16  kârlı % 64  toplam   +30.3
+    (26.472, 65.866]         n= 15  ort  -0.76  kârlı % 53  toplam   -11.4
+  ATR %
+    (0.439, 1.027]           n= 15  ort  -0.62  kârlı % 40  toplam    -9.2
+    (1.027, 1.648]           n= 14  ort  +1.67  kârlı % 79  toplam   +23.3
+    (1.648, 2.167]           n= 14  ort  +3.14  kârlı % 64  toplam   +44.0
+    (2.167, 3.69]            n= 15  ort  +2.52  kârlı % 73  toplam   +37.8
+  BB genişlik %
+    (2.579, 6.693]           n= 15  ort  +0.37  kârlı % 47  toplam    +5.6
+    (6.693, 9.298]           n= 14  ort  +2.96  kârlı % 71  toplam   +41.4
+    (9.298, 13.853]          n= 14  ort  +1.09  kârlı % 71  toplam   +15.3
+    (13.853, 46.46]          n= 15  ort  +2.24  kârlı % 67  toplam   +33.7
+  gün tepesine %
+    (-19.470000000000002, -2.457] n= 15  ort  +2.79  kârlı % 67  toplam   +41.9
+    (-2.457, -0.475]         n= 14  ort  +1.11  kârlı % 64  toplam   +15.5
+    (-0.475, 0.0]            n= 29  ort  +1.33  kârlı % 62  toplam   +38.5
+  RSI sinyal
+    (51.967000000000006, 60.826] n= 15  ort  +1.93  kârlı % 60  toplam   +28.9
+    (60.826, 65.689]         n= 14  ort  +1.66  kârlı % 64  toplam   +23.3
+    (65.689, 71.093]         n= 14  ort  +2.41  kârlı % 79  toplam   +33.8
+    (71.093, 98.657]         n= 15  ort  +0.66  kârlı % 53  toplam   +10.0
+  sinyal mumu üst fitil
+    (-0.001, 0.0958]         n= 43  ort  +1.65  kârlı % 63  toplam   +70.7
+    (0.0958, 1.0]            n= 15  ort  +1.68  kârlı % 67  toplam   +25.2
+  son 10 mum ort. aralık %
+    (0.0506, 0.408]          n= 15  ort  -0.77  kârlı % 40  toplam   -11.5
+    (0.408, 0.692]           n= 14  ort  +2.87  kârlı % 71  toplam   +40.2
+    (0.692, 1.136]           n= 14  ort  +3.11  kârlı % 79  toplam   +43.5
+    (1.136, 6.765]           n= 15  ort  +1.58  kârlı % 67  toplam   +23.7
+  dolum süresi dk
+    (1.999, 9.25]            n= 15  ort  +2.95  kârlı % 80  toplam   +44.2
+    (9.25, 14.0]             n= 17  ort  +0.36  kârlı % 59  toplam    +6.1
+    (14.0, 20.0]             n= 12  ort  +1.36  kârlı % 67  toplam   +16.4
+    (20.0, 29.0]             n= 14  ort  +2.09  kârlı % 50  toplam   +29.2
+  geri çekilme kırmızı oranı
+    (-0.001, 0.277]          n= 43  ort  +2.14  kârlı % 65  toplam   +91.9
+    (0.277, 0.429]           n= 15  ort  +0.27  kârlı % 60  toplam    +4.0
+  dolum öncesi koşu %
+    (-0.001, 0.878]          n= 43  ort  +1.46  kârlı % 60  toplam   +62.8
+    (0.878, 22.711]          n= 15  ort  +2.21  kârlı % 73  toplam   +33.2
+  geri çekilme hacmi / sinyal
+    (0.00514, 0.179]         n= 15  ort  +1.18  kârlı % 53  toplam   +17.8
+    (0.179, 0.686]           n= 14  ort  +1.79  kârlı % 64  toplam   +25.0
+    (0.686, 1.82]            n= 14  ort  +3.11  kârlı % 79  toplam   +43.6
+    (1.82, 9.003]            n= 15  ort  +0.64  kârlı % 60  toplam    +9.6
+  RSI dolum
+    (37.337, 49.862]         n= 15  ort  +0.23  kârlı % 60  toplam    +3.5
+    (49.862, 55.084]         n= 14  ort  +0.81  kârlı % 50  toplam   +11.3
+    (55.084, 61.369]         n= 14  ort  +2.82  kârlı % 64  toplam   +39.5
+    (61.369, 85.662]         n= 15  ort  +2.78  kârlı % 80  toplam   +41.6
+  dolum EMA50 uzaklık %
+    (-5.163, -2.078]         n= 15  ort  +2.44  kârlı % 67  toplam   +36.7
+    (-2.078, -0.097]         n= 14  ort  -0.57  kârlı % 36  toplam    -8.0
+    (-0.097, 1.476]          n= 14  ort  +2.66  kârlı % 79  toplam   +37.3
+    (1.476, 21.004]          n= 15  ort  +2.00  kârlı % 73  toplam   +30.0
+
+5) DİLİMLER — dolan hepsi (daha büyük örnek)
+  saat (NY)
+    (4.0489999999999995, 7.45] n= 50  ort  -5.04  kârlı % 18  toplam  -252.2
+    (7.45, 9.55]             n= 50  ort  -1.54  kârlı % 48  toplam   -77.0
+    (9.55, 12.083]           n= 48  ort  -1.20  kârlı % 44  toplam   -57.6
+    (12.083, 13.6]           n= 49  ort  +1.56  kârlı % 63  toplam   +76.2
+    (13.6, 15.883]           n= 49  ort  +1.94  kârlı % 67  toplam   +95.0
+  gün % (sinyal)
+    (-13.684999999999999, 9.677] n= 50  ort  -0.02  kârlı % 46  toplam    -1.0
+    (9.677, 12.953]          n= 49  ort  +1.12  kârlı % 61  toplam   +54.8
+    (12.953, 17.291]         n= 49  ort  -0.92  kârlı % 55  toplam   -45.3
+    (17.291, 23.103]         n= 49  ort  +0.33  kârlı % 51  toplam   +16.1
+    (23.103, 5581.818]       n= 49  ort  -4.90  kârlı % 27  toplam  -240.2
+  dün %
+    (-80.10600000000001, -11.006] n= 50  ort  -2.39  kârlı % 40  toplam  -119.7
+    (-11.006, -4.225]        n= 49  ort  -1.43  kârlı % 43  toplam   -70.2
+    (-4.225, 0.0]            n= 50  ort  +0.08  kârlı % 58  toplam    +4.1
+    (0.0, 7.097]             n= 48  ort  -0.55  kârlı % 50  toplam   -26.2
+    (7.097, 2282.234]        n= 49  ort  -0.07  kârlı % 49  toplam    -3.6
+  premarket %
+    (-57.36, -2.47]          n= 45  ort  -2.94  kârlı % 40  toplam  -132.4
+    (-2.47, 1.751]           n= 45  ort  +0.51  kârlı % 56  toplam   +22.9
+    (1.751, 5.709]           n= 44  ort  -0.11  kârlı % 48  toplam    -5.0
+    (5.709, 14.781]          n= 45  ort  -1.68  kârlı % 40  toplam   -75.6
+    (14.781, 4400.0]         n= 45  ort  -1.69  kârlı % 40  toplam   -76.0
+  fiyat $
+    (0.192, 0.431]           n= 50  ort  -1.68  kârlı % 44  toplam   -83.8
+    (0.431, 0.87]            n= 49  ort  -1.55  kârlı % 43  toplam   -76.0
+    (0.87, 1.527]            n= 49  ort  +0.30  kârlı % 49  toplam   +14.7
+    (1.527, 3.51]            n= 49  ort  -0.36  kârlı % 51  toplam   -17.8
+    (3.51, 227.69]           n= 49  ort  -1.07  kârlı % 53  toplam   -52.6
+  5 dk ivme %
+    (-4.386, 2.885]          n= 50  ort  +1.61  kârlı % 60  toplam   +80.7
+    (2.885, 4.627]           n= 49  ort  +1.21  kârlı % 59  toplam   +59.3
+    (4.627, 7.561]           n= 49  ort  -1.94  kârlı % 41  toplam   -95.2
+    (7.561, 11.545]          n= 49  ort  +0.06  kârlı % 49  toplam    +2.9
+    (11.545, 32.557]         n= 49  ort  -5.37  kârlı % 31  toplam  -263.2
+  30 dk ivme %
+    (-16.536, 4.308]         n= 50  ort  -0.47  kârlı % 48  toplam   -23.7
+    (4.308, 7.477]           n= 49  ort  -0.76  kârlı % 43  toplam   -37.4
+    (7.477, 11.628]          n= 49  ort  +2.14  kârlı % 69  toplam  +104.9
+    (11.628, 16.517]         n= 49  ort  -1.81  kârlı % 43  toplam   -88.5
+    (16.517, 41.663]         n= 49  ort  -3.49  kârlı % 37  toplam  -170.9
+  hacim / 30 mum
+    (0.0201, 0.862]          n= 50  ort  +1.40  kârlı % 70  toplam   +70.2
+    (0.862, 3.183]           n= 49  ort  +1.35  kârlı % 55  toplam   +65.9
+    (3.183, 6.408]           n= 49  ort  -1.60  kârlı % 39  toplam   -78.6
+    (6.408, 12.139]          n= 49  ort  -1.56  kârlı % 41  toplam   -76.5
+    (12.139, 589.334]        n= 49  ort  -4.01  kârlı % 35  toplam  -196.6
+  30 dk $M
+    (0.00764, 0.0362]        n= 50  ort  -0.79  kârlı % 50  toplam   -39.6
+    (0.0362, 0.0764]         n= 49  ort  +0.02  kârlı % 57  toplam    +1.1
+    (0.0764, 0.142]          n= 49  ort  +0.17  kârlı % 51  toplam    +8.2
+    (0.142, 0.718]           n= 49  ort  -1.76  kârlı % 39  toplam   -86.5
+    (0.718, 292.799]         n= 49  ort  -2.02  kârlı % 43  toplam   -98.9
+  gün $M (sinyale kadar)
+    (0.0038199999999999996, 0.0417] n= 50  ort  -1.49  kârlı % 50  toplam   -74.4
+    (0.0417, 0.136]          n= 49  ort  +1.00  kârlı % 59  toplam   +48.8
+    (0.136, 0.383]           n= 49  ort  -1.64  kârlı % 43  toplam   -80.4
+    (0.383, 1.672]           n= 49  ort  -1.04  kârlı % 41  toplam   -51.2
+    (1.672, 448.353]         n= 49  ort  -1.19  kârlı % 47  toplam   -58.5
+  VWAP uzaklık %
+    (-2.6959999999999997, 3.08] n= 50  ort  -1.25  kârlı % 46  toplam   -62.3
+    (3.08, 5.233]            n= 49  ort  -0.65  kârlı % 47  toplam   -32.1
+    (5.233, 7.259]           n= 49  ort  -0.64  kârlı % 51  toplam   -31.2
+    (7.259, 9.351]           n= 49  ort  -0.56  kârlı % 49  toplam   -27.5
+    (9.351, 32.172]          n= 49  ort  -1.27  kârlı % 47  toplam   -62.4
+  EMA50 uzaklık %
+    (-0.137, 4.544]          n= 49  ort  +0.31  kârlı % 57  toplam   +15.3
+    (4.544, 6.679]           n= 49  ort  +0.98  kârlı % 51  toplam   +48.2
+    (6.679, 8.782]           n= 49  ort  -0.12  kârlı % 53  toplam    -5.8
+    (8.782, 12.902]          n= 49  ort  -0.25  kârlı % 51  toplam   -12.0
+    (12.902, 33.411]         n= 49  ort  -5.10  kârlı % 29  toplam  -249.7
+  ADX
+    (6.8839999999999995, 14.629] n= 50  ort  +0.64  kârlı % 56  toplam   +31.9
+    (14.629, 19.45]          n= 49  ort  +0.25  kârlı % 57  toplam   +12.0
+    (19.45, 24.997]          n= 49  ort  -2.72  kârlı % 43  toplam  -133.4
+    (24.997, 31.863]         n= 49  ort  -0.06  kârlı % 45  toplam    -3.1
+    (31.863, 73.467]         n= 49  ort  -2.51  kârlı % 39  toplam  -123.0
+  ATR %
+    (0.439, 1.202]           n= 50  ort  -0.05  kârlı % 50  toplam    -2.4
+    (1.202, 1.687]           n= 49  ort  +0.08  kârlı % 55  toplam    +3.9
+    (1.687, 2.26]            n= 49  ort  +1.50  kârlı % 59  toplam   +73.5
+    (2.26, 3.097]            n= 49  ort  -1.54  kârlı % 45  toplam   -75.5
+    (3.097, 7.699]           n= 49  ort  -4.39  kârlı % 31  toplam  -215.0
+  BB genişlik %
+    (2.579, 6.655]           n= 50  ort  -0.00  kârlı % 50  toplam    -0.2
+    (6.655, 10.069]          n= 49  ort  +1.07  kârlı % 63  toplam   +52.3
+    (10.069, 13.388]         n= 49  ort  -0.17  kârlı % 47  toplam    -8.4
+    (13.388, 18.997]         n= 49  ort  -1.03  kârlı % 47  toplam   -50.5
+    (18.997, 46.46]          n= 49  ort  -4.26  kârlı % 33  toplam  -208.7
+  gün tepesine %
+    (-32.778999999999996, -8.355] n= 50  ort  -3.72  kârlı % 32  toplam  -186.0
+    (-8.355, -2.518]         n= 49  ort  -0.85  kârlı % 51  toplam   -41.5
+    (-2.518, -0.713]         n= 49  ort  +0.55  kârlı % 55  toplam   +26.7
+    (-0.713, 0.0]            n= 98  ort  -0.15  kârlı % 51  toplam   -14.8
+  RSI sinyal
+    (51.517, 61.0]           n= 50  ort  +0.73  kârlı % 60  toplam   +36.3
+    (61.0, 65.193]           n= 49  ort  +0.04  kârlı % 55  toplam    +2.0
+    (65.193, 69.431]         n= 49  ort  -0.01  kârlı % 49  toplam    -0.5
+    (69.431, 75.605]         n= 49  ort  -2.73  kârlı % 33  toplam  -133.9
+    (75.605, 98.657]         n= 49  ort  -2.44  kârlı % 43  toplam  -119.5
+  sinyal mumu üst fitil
+    (-0.001, 0.143]          n=148  ort  -0.20  kârlı % 52  toplam   -29.5
+    (0.143, 0.413]           n= 49  ort  -4.18  kârlı % 31  toplam  -204.7
+    (0.413, 1.0]             n= 49  ort  +0.38  kârlı % 53  toplam   +18.6
+  son 10 mum ort. aralık %
+    (-0.001, 0.531]          n= 50  ort  +0.37  kârlı % 52  toplam   +18.7
+    (0.531, 0.999]           n= 49  ort  +1.67  kârlı % 67  toplam   +81.9
+    (0.999, 1.682]           n= 49  ort  +0.11  kârlı % 55  toplam    +5.3
+    (1.682, 3.223]           n= 49  ort  -1.94  kârlı % 41  toplam   -95.1
+    (3.223, 13.334]          n= 49  ort  -4.62  kârlı % 24  toplam  -226.4
+  dolum süresi dk
+    (0.999, 4.0]             n=108  ort  -1.92  kârlı % 38  toplam  -207.1
+    (4.0, 8.0]               n= 40  ort  -0.37  kârlı % 57  toplam   -14.6
+    (8.0, 17.0]              n= 56  ort  +0.58  kârlı % 64  toplam   +32.7
+    (17.0, 30.0]             n= 42  ort  -0.63  kârlı % 43  toplam   -26.6
+  geri çekilme kırmızı oranı
+    (-0.001, 0.333]          n= 78  ort  +1.10  kârlı % 59  toplam   +85.5
+    (0.333, 0.5]             n= 39  ort  -0.45  kârlı % 51  toplam   -17.7
+    (0.5, 0.667]             n= 22  ort  -0.52  kârlı % 50  toplam   -11.4
+    (0.667, 1.0]             n= 34  ort  -1.83  kârlı % 38  toplam   -62.1
+  dolum öncesi koşu %
+    (-0.001, 1.719]          n=197  ort  -0.97  kârlı % 47  toplam  -191.6
+    (1.719, 29.091]          n= 49  ort  -0.49  kârlı % 53  toplam   -23.9
+  geri çekilme hacmi / sinyal
+    (0.00514, 0.257]         n= 35  ort  +0.27  kârlı % 54  toplam    +9.5
+    (0.257, 0.592]           n= 34  ort  -0.43  kârlı % 47  toplam   -14.6
+    (0.592, 0.954]           n= 35  ort  +1.27  kârlı % 54  toplam   +44.3
+    (0.954, 2.491]           n= 34  ort  +0.01  kârlı % 56  toplam    +0.3
+    (2.491, 105.373]         n= 35  ort  -1.29  kârlı % 49  toplam   -45.2
+  RSI dolum
+    (37.337, 49.612]         n= 50  ort  +0.15  kârlı % 58  toplam    +7.4
+    (49.612, 55.38]          n= 49  ort  -0.52  kârlı % 43  toplam   -25.5
+    (55.38, 61.788]          n= 49  ort  +0.01  kârlı % 53  toplam    +0.6
+    (61.788, 67.849]         n= 49  ort  -1.17  kârlı % 47  toplam   -57.4
+    (67.849, 94.55]          n= 49  ort  -2.87  kârlı % 39  toplam  -140.7
+  dolum EMA50 uzaklık %
+    (-8.57, -1.98]           n= 49  ort  +0.10  kârlı % 57  toplam    +4.8
+    (-1.98, -0.0968]         n= 49  ort  -0.06  kârlı % 47  toplam    -3.0
+    (-0.0968, 1.707]         n= 49  ort  +0.92  kârlı % 59  toplam   +45.1
+    (1.707, 5.701]           n= 49  ort  +0.05  kârlı % 51  toplam    +2.4
+    (5.701, 26.732]          n= 49  ort  -5.17  kârlı % 27  toplam  -253.3
+
+6) DOLMAYANLAR: 658 · sinyalden sonra 60 dk içindeki en yüksek: medyan +1.6% · ≥ +%10 koşan 62
+
+7) EN İYİ 15 GİR
+  2026-11-11 GIPR   PY 13:30 gün   +10% fiyat   0.247 dolum  21dk kırmızı 0.35 → hedef R  +11.8 mfe60 +45.0 mae60 -14.5 GİR
+  2026-11-20 AZIO   PY 11:56 gün   +19% fiyat   0.479 dolum   2dk kırmızı 0.00 → hedef R  +11.8 mfe60 +23.3 mae60 -29.8 GİR
+  2026-11-20 MDRN   PY 13:35 gün   +11% fiyat   2.550 dolum  23dk kırmızı 0.10 → hedef R  +11.8 mfe60 +18.6 mae60  +0.0 GİR
+  2026-11-27 RAIN   PY 12:06 gün   +15% fiyat   0.666 dolum   8dk kırmızı 0.00 → hedef R  +11.8 mfe60  +4.1 mae60  -4.0 GİR
+  2026-11-20 BMGL   PY 15:08 gün   +10% fiyat   0.340 dolum  28dk kırmızı 0.00 → seans R  +10.8 mfe60 +19.0 mae60  -4.2 GİR
+  2026-11-19 HTCR   PY 14:37 gün   +19% fiyat   1.440 dolum   3dk kırmızı 0.00 → seans R  +10.1 mfe60  +9.6 mae60  -4.2 GİR
+  2026-11-18 DRIO   PY 13:14 gün   +14% fiyat   1.290 dolum   7dk kırmızı 0.00 → seans R   +9.7 mfe60 +18.3 mae60  -0.1 GİR
+  2026-11-09 ATYR   PY 12:40 gün   +10% fiyat   7.110 dolum  14dk kırmızı 0.20 → seans R   +8.4 mfe60  +3.6 mae60  -0.7 GİR
+  2026-11-27 CSTE   PY 11:30 gün   +11% fiyat   1.050 dolum  17dk kırmızı 0.00 → yarim R   +7.1 mfe60  +8.0 mae60  +0.0 GİR
+  2026-11-09 HIT    PY 15:48 gün   +13% fiyat   0.632 dolum   6dk kırmızı 0.00 → seans R   +6.3 mfe60  +9.1 mae60  -0.1 GİR
+  2026-11-18 VMAR   PY 12:40 gün   +20% fiyat   3.490 dolum  10dk kırmızı 0.00 → seans R   +6.1 mfe60  +8.8 mae60  +0.0 GİR
+  2026-11-20 SMTK   PY 15:24 gün   +19% fiyat   0.240 dolum  19dk kırmızı 0.39 → seans R   +5.7 mfe60  +7.9 mae60  -2.5 GİR
+  2026-11-23 NERV   PY 12:11 gün   +12% fiyat   2.240 dolum  12dk kırmızı 0.33 → seans R   +5.1 mfe60  +4.2 mae60  +0.0 GİR
+  2026-11-18 IMCC   PY 11:43 gün   +16% fiyat   0.534 dolum  29dk kırmızı 0.33 → seans R   +4.9 mfe60  +1.7 mae60  -0.2 GİR
+  2026-11-27 MVST   PY 12:55 gün   +13% fiyat   0.274 dolum  20dk kırmızı 0.25 → yarim R   +4.7 mfe60  +7.1 mae60  +0.0 GİR
+
+8) EN KÖTÜ 15 GİR
+  2026-11-11 ITOC   PY 12:14 gün   +10% fiyat   2.215 dolum   4dk kırmızı 0.33 → stop  R  -10.4 mfe60  +0.8 mae60 -14.4 GİR
+  2026-11-18 CYCU   PY 11:30 gün    +4% fiyat   2.136 dolum  21dk kırmızı 0.22 → stop  R  -10.0 mfe60  +2.5 mae60  -2.9 GİR
+  2026-11-19 GOAI   PY 11:37 gün   +16% fiyat   0.533 dolum  11dk kırmızı 0.00 → stop  R   -9.4 mfe60  +4.7 mae60  -7.1 GİR
+  2026-11-18 ZCMD   PY 12:35 gün   +13% fiyat   0.986 dolum   2dk kırmızı 0.00 → stop  R   -8.8 mfe60  +2.5 mae60  -8.1 GİR
+  2026-11-11 PFSA   PY 12:02 gün   +14% fiyat   0.619 dolum  10dk kırmızı 0.33 → seans R   -7.3 mfe60  +3.3 mae60  -6.3 GİR
+  2026-11-16 OPTT   TV 11:36 gün   +14% fiyat   0.355 dolum  13dk kırmızı 0.36 → seans R   -7.1 mfe60  +4.2 mae60  -1.1 GİR
+  2026-11-16 TDIC   PY 12:59 gün   +12% fiyat   1.597 dolum  13dk kırmızı 0.33 → seans R   -4.9 mfe60  +4.0 mae60  -0.2 GİR
+  2026-11-17 QRHC   PY 12:11 gün   +10% fiyat   1.650 dolum  19dk kırmızı 0.00 → seans R   -3.1 mfe60  +5.0 mae60  -1.7 GİR
+  2026-11-17 PASW   PY 12:09 gün   +10% fiyat   1.560 dolum   3dk kırmızı 0.00 → seans R   -2.9 mfe60  +1.4 mae60  -2.7 GİR
+  2026-11-16 INAB   PY 13:18 gün   +11% fiyat   0.910 dolum  19dk kırmızı 0.20 → stop  R   -2.4 mfe60  +6.7 mae60  -2.8 GİR
+  2026-11-12 WETO   PY 11:32 gün    +5% fiyat   0.666 dolum  22dk kırmızı 0.40 → seans R   -2.3 mfe60  +4.6 mae60  -1.1 GİR
+  2026-11-18 NCT    PY 11:43 gün    -0% fiyat   9.935 dolum  20dk kırmızı 0.00 → stop  R   -2.3 mfe60  +8.3 mae60  -6.6 GİR
+  2026-11-23 MOB    PY 11:30 gün   +17% fiyat   1.420 dolum  11dk kırmızı 0.00 → seans R   -2.1 mfe60  +4.5 mae60  -0.7 GİR
+  2026-11-17 OPNW   PY 15:38 gün    +9% fiyat   0.589 dolum  20dk kırmızı 0.00 → seans R   -2.1 mfe60  +2.0 mae60  -1.4 GİR
+  2026-11-13 CDIO   PY 13:28 gün   +10% fiyat   2.090 dolum  23dk kırmızı 0.25 → seans R   -1.8 mfe60  +1.2 mae60  +0.0 GİR

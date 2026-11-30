@@ -52,6 +52,7 @@ class GeriSinyal:
     karar: bool = False               # dolumda seçim kesinleşti (sonra değişmez)
     obv_ustu: bool | None = None      # kalite etiketi (karar anı): OBV > EMA20(OBV)
     kijun_ustu: bool | None = None    # kalite etiketi (karar anı): kapanış > Kijun-sen(26)
+    atr_y: float | None = None        # 'yüksek' öncelik etiketi: sinyal mumunda ATR(14) / kapanış %
 
     @property
     def hedef(self) -> float | None:

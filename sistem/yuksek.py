@@ -65,6 +65,37 @@ def kalite(h, l, c, v) -> tuple[bool | None, bool | None]:
     return bool(obv[-1] > obv_ema[-1]), bool(c[-1] > kijun)
 
 
+# GİR öncelik etiketi (29 Kas 2026, backtest/canli_inceleme.py + 1 yıllık yuksek_sonfiltre.pkl ile doğrulandı):
+# sinyal ≥ 12:30 NY ve sinyal mumunda ATR ≥ %1 olan GİR'ler belirgin daha iyi. Canlı 9–27 Kas (58 GİR):
+# güçlü +3,01 (n=33, %79 kârlı) / zayıf −0,13 (n=25). 1 yıl (723 GİR, +5/−8): saat ≥ 12:30 +1,26 vs +0,40;
+# ATR ≥ %1 +1,20 vs +0,37 — iki dönemde (eğitim/sınav) de aynı yönde. Zayıf grup 1 yılda hâlâ hafif artıda olduğu
+# için ELEMEZ, sadece etiket (Telegram + site). Kapatmak için: ONCELIK_SAAT = None ve ONCELIK_ATR = None
+ONCELIK_SAAT: tuple[int, int] | None = (12, 30)
+ONCELIK_ATR: float | None = 1.0
+
+
+def atr_yuzde(h, l, c, o, v) -> float | None:
+    """Son mumda ATR(14) / kapanış %. Yeterli mum yoksa None."""
+    if len(c) < S.DI_LEN + 2:
+        return None
+    a = S.gostergeler(o, h, l, c, v).atr[-1]
+    return None if not np.isfinite(a) or not c[-1] else float(a / c[-1] * 100)
+
+
+def oncelik(gs) -> tuple[bool | None, list[str]]:
+    """(güçlü mü, zayıflık nedenleri). ATR bilinmiyorsa (None, [])."""
+    if ONCELIK_ATR is not None and gs.atr_y is None:
+        return None, []
+    neden = []
+    if ONCELIK_SAAT is not None:
+        t = datetime.fromtimestamp(gs.al_dk * 60, NY)
+        if (t.hour, t.minute) < ONCELIK_SAAT:
+            neden.append(f"sinyal {t:%H:%M} < {ONCELIK_SAAT[0]}:{ONCELIK_SAAT[1]:02d}")
+    if ONCELIK_ATR is not None and gs.atr_y < ONCELIK_ATR:
+        neden.append(f"ATR %{gs.atr_y:.1f} < %{ONCELIK_ATR:g} (hisse çok sakin)")
+    return not neden, neden
+
+
 def kirmizi_orani(dks, o, c, al_dk: int, bitis_dk: int) -> float | None:
     """al_dk < dakika < bitis_dk arasındaki (sinyal ve dolum mumları hariç) mumlarda kırmızı (kapanış < açılış) oranı."""
     m = (dks > al_dk) & (dks < bitis_dk)

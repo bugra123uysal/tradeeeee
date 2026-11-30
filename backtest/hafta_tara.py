@@ -8,6 +8,7 @@ sönenler de girer (sadece kazananları seçme yanlılığı yok). Göstergeler 
 Getiriler BRÜT % (maliyet düşülmedi). TradingView'den gerçekten gelen alarmlar işaretlenir (alarm geçmişi varsa).
 
     py -m backtest.hafta_tara --bas 2026-11-02 --son 2026-11-06
+    py -m backtest.hafta_tara --bas 2026-10-13 --son 2026-11-06 --fiyat-min 40 --fiyat-max 1000
 """
 from __future__ import annotations
 
@@ -101,10 +102,11 @@ def hisse_degerlendir(sym: str, d: pd.DataFrame, pc: float, gun: date) -> dict:
             "site": sonuc_yari(x, dks, c), "pine": sonuc_pine(x, dks, h, c, son_dk)}
 
 
-def hareketliler(ist: VG._Istemci, semboller: list[str], gunler: list[date]) -> tuple[dict, dict]:
+def hareketliler(ist: VG._Istemci, semboller: list[str], gunler: list[date],
+                 fiyat: tuple[float, float] = (FIYAT_MIN, FIYAT_MAX)) -> tuple[dict, dict]:
     """→ ({gün: [sembol]}, {(sembol, gün): önceki kapanış}). Premarket dahil gün içi tepe ≥ +ESIK%."""
     gd = VG.gunluk(ist, semboller, gunler[0] - timedelta(days=10), gunler[-1])
-    pc = {(s, d): p for s, d, p in zip(gd.symbol, gd.day, gd.prev_close) if p and FIYAT_MIN <= p <= FIYAT_MAX}
+    pc = {(s, d): p for s, d, p in zip(gd.symbol, gd.day, gd.prev_close) if p and fiyat[0] <= p <= fiyat[1]}
     adaylar = sorted({s for s, d in pc if d in gunler})
     rows = []
     for k in range(0, len(adaylar), SAAT_CHUNK):
@@ -128,13 +130,13 @@ def onceki_islem_gunu(gun: date, gunler_hepsi: list[date]) -> date:
     return once[-1] if once else gun - timedelta(days=1)
 
 
-def tara(bas: date, son: date) -> pd.DataFrame:
+def tara(bas: date, son: date, fiyat: tuple[float, float] = (FIYAT_MIN, FIYAT_MAX)) -> pd.DataFrame:
     ist = VG._Istemci()
     semboller = sorted(VG.evren(ist))
     log.info("evren %d sembol", len(semboller))
     takvim = [bas + timedelta(days=k) for k in range(-7, (son - bas).days + 1)]
     gunler = [g for g in takvim if g >= bas and g.weekday() < 5]
-    hareket, pc = hareketliler(ist, semboller, gunler)
+    hareket, pc = hareketliler(ist, semboller, gunler, fiyat)
     islem_gunleri = sorted({d for _, d in pc})
     out = []
     for gun in gunler:
@@ -161,9 +163,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--bas", type=date.fromisoformat, required=True)
     ap.add_argument("--son", type=date.fromisoformat, required=True)
+    ap.add_argument("--fiyat-min", type=float, default=FIYAT_MIN, help="önceki kapanış alt sınırı $")
+    ap.add_argument("--fiyat-max", type=float, default=FIYAT_MAX, help="önceki kapanış üst sınırı $")
     a = ap.parse_args()
-    t = tara(a.bas, a.son)
-    yol = KOK / "sonuc" / f"hafta_{a.bas}_{a.son}.csv"
+    t = tara(a.bas, a.son, (a.fiyat_min, a.fiyat_max))
+    ek = "" if (a.fiyat_min, a.fiyat_max) == (FIYAT_MIN, FIYAT_MAX) else f"_{a.fiyat_min:g}-{a.fiyat_max:g}usd"
+    yol = KOK / "sonuc" / f"hafta_{a.bas}_{a.son}{ek}.csv"
     t.round(2).to_csv(yol, index=False, encoding="utf-8-sig")
     t.to_pickle(yol.with_suffix(".pkl"))
     print(t.groupby(["gun", "durum"]).size().unstack(fill_value=0).to_string())

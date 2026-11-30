@@ -143,23 +143,38 @@ def alpaca_mumlar(semboller: list[str], bas: datetime, zaman: str = "1Min") -> d
         return {}
     h = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret}
     out: dict[str, list[dict]] = {}
+    # (29 Kas 2026) "ETI/P", "SNUS/PH" gibi imtiyazlı hisseler Alpaca'da 400 veriyordu → hata tüm isteği düşürüyor,
+    # hiçbir sembole mum gelmiyordu (9–27 Kas: 14 günün 8'inde 8.000+ hata, göstergeler ısınmadan kaldı).
+    # Şimdi: bu semboller atlanır; bir parça yine hata verirse sadece o parça atlanır.
+    semboller = [s for s in semboller if "/" not in s and " " not in s]
     for i in range(0, len(semboller), ALPACA_PARCA):
         parca = semboller[i:i + ALPACA_PARCA]
-        tok = None
-        while True:
-            p = {"symbols": ",".join(parca), "timeframe": zaman, "start": bas.isoformat(), "limit": 10000,
-                 "adjustment": "split", "feed": "sip"}
-            if tok:
-                p["page_token"] = tok
-            r = requests.get(ALPACA_BARS, params=p, headers=h, timeout=30)
-            r.raise_for_status()
-            j = r.json()
-            for sym, bars in (j.get("bars") or {}).items():
-                out.setdefault(sym, []).extend(bars)
-            tok = j.get("next_page_token")
-            if not tok:
-                break
+        try:
+            _alpaca_parca(parca, bas, zaman, h, out)
+        except requests.HTTPError:
+            for s in parca:                      # bozuk sembolü bul, diğerlerini kurtar
+                try:
+                    _alpaca_parca([s], bas, zaman, h, out)
+                except requests.HTTPError as e:
+                    log.warning("Alpaca: %s atlandı: %s", s, e)
     return out
+
+
+def _alpaca_parca(parca: list[str], bas: datetime, zaman: str, h: dict, out: dict[str, list[dict]]) -> None:
+    tok = None
+    while True:
+        p = {"symbols": ",".join(parca), "timeframe": zaman, "start": bas.isoformat(), "limit": 10000,
+             "adjustment": "split", "feed": "sip"}
+        if tok:
+            p["page_token"] = tok
+        r = requests.get(ALPACA_BARS, params=p, headers=h, timeout=30)
+        r.raise_for_status()
+        j = r.json()
+        for sym, bars in (j.get("bars") or {}).items():
+            out.setdefault(sym, []).extend(bars)
+        tok = j.get("next_page_token")
+        if not tok:
+            return
 
 
 def onceki_kapanis(dks, c, gun_bas_dk: int) -> float | None:
@@ -389,11 +404,14 @@ class Takipci:
         if m is not None and m.bar:
             _, _, hk, lk, ck, vk = m.diziler(bitis - 1)
             x.obv_ustu, x.kijun_ustu = Y.kalite(hk, lk, ck, vk)
+            _, os_, hs, ls, cs, vs = m.diziler(x.al_dk)          # sinyal mumu dahil
+            x.atr_y = Y.atr_yuzde(hs, ls, cs, os_, vs)
         if x.alma:
             log.info("⚪ %s geri çekilme doldu @ %.4g ama ALMA: %s", x.sym, x.dolum_fiyat, x.alma)
         else:
-            log.info("🟢 TAMAM — ŞARTLAR SAĞLANIYOR, GİR %s @ %.4g (kırmızı %%%.0f)", x.sym, x.dolum_fiyat,
-                     (x.kirmizi or 0) * 100)
+            guclu, _ = Y.oncelik(x)
+            log.info("🟢 TAMAM — ŞARTLAR SAĞLANIYOR, GİR %s @ %.4g (kırmızı %%%.0f) · öncelik %s", x.sym,
+                     x.dolum_fiyat, (x.kirmizi or 0) * 100, {True: "GÜÇLÜ", False: "zayıf", None: "—"}[guclu])
 
     def _genis(self, premarket: bool) -> list[dict]:
         try:

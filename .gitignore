@@ -27,3 +27,7 @@ Pixelle-Video/
 
 # 8 Kas 2026: SEC EDGAR önbelleği (yeniden indirilebilir)
 veri/
+
+# 30 Kas 2026: canlı inceleme mum önbelleği (yeniden indirilebilir) ve kişisel ekran görüntüleri
+backtest/data_canli/
+trade setupları/

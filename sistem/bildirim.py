@@ -51,7 +51,15 @@ def gir_mesaji(x: G.GeriSinyal) -> str:
             f"Stop: {_f(p * (1 - G.STOP / 100))} (−%{G.STOP:g})\n"
             f"Seçim ✓ 11:30 sonrası · sakin geri çekilme"
             + (f" (mumların %{x.kirmizi * 100:.0f}'i kırmızı)" if x.kirmizi is not None else "")
-            + f"\n{kalite_yazi(x)} · kaynak: {'TradingView alarmı' if x.tur == 'TV' else 'Python tüm piyasa taraması'}")
+            + f"\n{oncelik_yazi(x)}\n{kalite_yazi(x)} · kaynak: {'TradingView alarmı' if x.tur == 'TV' else 'Python tüm piyasa taraması'}")
+
+
+def oncelik_yazi(x: G.GeriSinyal) -> str:
+    """Öncelik etiketi (sistem/yuksek.oncelik): 12:30 NY sonrası ve ATR ≥ %1 → güçlü. Eleme yapmaz."""
+    guclu, neden = Y.oncelik(x)
+    if guclu is None:
+        return "Öncelik: —"
+    return "Öncelik: ⭐ GÜÇLÜ" if guclu else f"Öncelik: zayıf — {html.escape('; '.join(neden))}"
 
 
 def kalite_yazi(x: G.GeriSinyal) -> str:

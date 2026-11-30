@@ -183,6 +183,16 @@ const aktifKart = (s) => ["bekliyor", "al", "yarim"].includes(s.durum) && !elend
 const kaliteYazi = (s) => s.obv_ustu == null || s.kijun_ustu == null ? null
   : "kalite " + "CBA"[(+s.obv_ustu) + (+s.kijun_ustu)] + ": OBV " + (s.obv_ustu ? "✓" : "✗") + " · Kijun " + (s.kijun_ustu ? "✓" : "✗");
 
+// Öncelik etiketi (sistem/yuksek.oncelik, 29 Kas 2026): sinyal ≥ 12:30 NY ve ATR ≥ %1 → güçlü (eleme yapmaz)
+const oncelikYazi = (s) => {
+  if (s.atr_y == null || !s.karar) return null;
+  const t = new Date(s.al_dk * 60000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
+  const zayif = [];
+  if (t < "12:30") zayif.push("sinyal " + t + " < 12:30");
+  if (s.atr_y < 1) zayif.push("ATR %" + s.atr_y.toFixed(1) + " < %1");
+  return zayif.length ? "öncelik: zayıf (" + zayif.join("; ") + ")" : "öncelik: ⭐ GÜÇLÜ";
+};
+
 function bantYaz(c, s, pencere) {
   c.k.className = "kart " + s.durum + (elendi(s) ? " elendi" : "") + (c.k.classList.contains("yeni") ? " yeni" : "");
   c.bant.className = "bant " + (elendi(s) ? "elendi" : s.durum);
@@ -233,6 +243,8 @@ function kartGuncelle(c, s, pencere) {
   const et = [s.tur === "PY" ? "kaynak: Python tüm piyasa taraması" : "kaynak: TradingView alarmı"];
   const kal = kaliteYazi(s);
   if (kal) et.push(kal);
+  const onc = oncelikYazi(s);
+  if (onc) et.push(onc);
   if (s.mom5 != null) et.push("5 mum " + isaretli(s.mom5));
   if (s.hacim_kat != null) et.push("hacim " + s.hacim_kat.toFixed(1) + "x");
   if (s.kirmizi != null && s.dolum_dk != null) et.push("geri çekilmede kırmızı %" + Math.round(s.kirmizi * 100));

@@ -1,0 +1,41 @@
+FİYAT ÜST SINIRI 40 $ → 1000 $ — ne eklenir? (BRÜT %, site = yarı-yarı, pine = +5/−8)
+
+== AYNI HAFTA (2–6 Kas) ==
+0,2–40 $ (şu an)                   günde: hareketli   1214 · sinyal 235.2 · dolan 69.2 · GİR  4.4
+                                   GİR ort site +1.20 / pine +1.06 (kârlı %50, n=22) · ALMA-dolan site -0.50 / pine +0.23 (n=324)
+40–1000 $ (eklenecek)              günde: hareketli    248 · sinyal  18.6 · dolan  1.6 · GİR  0.0
+                                   GİR ort site — / pine — (kârlı —, n=0) · ALMA-dolan site -1.50 / pine -1.70 (n=8)
+0,2–1000 $ (birlikte)              günde: hareketli   1462 · sinyal 253.8 · dolan 70.8 · GİR  4.4
+                                   GİR ort site +1.20 / pine +1.06 (kârlı %50, n=22) · ALMA-dolan site -0.53 / pine +0.19 (n=332)
+
+== 40–1000 $ · 4 HAFTA (13 Eki – 6 Kas) ==
+40–1000 $                          günde: hareketli    139 · sinyal   8.3 · dolan  0.7 · GİR  0.1
+                                   GİR ort site +12.50 / pine +5.00 (kârlı %100, n=1) · ALMA-dolan site -1.60 / pine -1.71 (n=12)
+
+== 40–1000 $ GÜN GÜN ==
+  2026-10-13  hareketli   28 · sinyal   1 · dolan   1 · GİR  0
+  2026-10-14  hareketli   18 · sinyal   2 · dolan   1 · GİR  1 · GİR ort site +12.50 / pine +5.00
+  2026-10-15  hareketli  177 · sinyal   1 · dolan   0 · GİR  0
+  2026-10-16  hareketli   17 · sinyal   1 · dolan   0 · GİR  0
+  2026-10-19  hareketli  101 · sinyal   5 · dolan   0 · GİR  0
+  2026-10-20  hareketli  104 · sinyal   2 · dolan   0 · GİR  0
+  2026-10-21  hareketli  104 · sinyal   1 · dolan   0 · GİR  0
+  2026-10-22  hareketli  161 · sinyal   3 · dolan   0 · GİR  0
+  2026-10-23  hareketli   89 · sinyal   4 · dolan   0 · GİR  0
+  2026-10-26  hareketli  112 · sinyal   4 · dolan   0 · GİR  0
+  2026-10-27  hareketli  154 · sinyal   6 · dolan   0 · GİR  0
+  2026-10-28  hareketli  122 · sinyal   9 · dolan   0 · GİR  0
+  2026-10-29  hareketli  156 · sinyal  19 · dolan   2 · GİR  0
+  2026-10-30  hareketli   60 · sinyal   6 · dolan   1 · GİR  0
+  2026-11-02  hareketli  239 · sinyal   6 · dolan   0 · GİR  0
+  2026-11-03  hareketli  178 · sinyal  21 · dolan   0 · GİR  0
+  2026-11-04  hareketli  477 · sinyal  23 · dolan   3 · GİR  0
+  2026-11-05  hareketli   96 · sinyal  11 · dolan   2 · GİR  0
+  2026-11-06  hareketli  248 · sinyal  32 · dolan   3 · GİR  0
+
+== 40–1000 $ GİR LİSTESİ ==
+  2026-10-14 WFF    sinyal 12:52 gün %10.8 alış 12:54 → site +12.5 pine  +5.0 · gün kapanış %-92
+
+== 40–1000 $ ALMA nedenleri (dolanlar) ==
+  gün > %20                                    n=   2 · site -8.51 · pine -8.51
+  sabah (<11:30)                               n=  10 · site -0.22 · pine -0.35
