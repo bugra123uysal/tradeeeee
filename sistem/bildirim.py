@@ -51,7 +51,9 @@ def gir_mesaji(x: G.GeriSinyal) -> str:
             f"Stop: {_f(p * (1 - G.STOP / 100))} (−%{G.STOP:g})\n"
             f"Seçim ✓ 11:30 sonrası · sakin geri çekilme"
             + (f" (mumların %{x.kirmizi * 100:.0f}'i kırmızı)" if x.kirmizi is not None else "")
-            + f"\n{oncelik_yazi(x)}\n{kalite_yazi(x)} · kaynak: {'TradingView alarmı' if x.tur == 'TV' else 'Python tüm piyasa taraması'}")
+            + f"\n{oncelik_yazi(x)}"
+            + (f"\n⚠ aşırı uzamış — {html.escape(x.uzama)}" if x.uzama else "")
+            + f"\n{kalite_yazi(x)} · kaynak: {'TradingView alarmı' if x.tur == 'TV' else 'Python tüm piyasa taraması'}")
 
 
 def oncelik_yazi(x: G.GeriSinyal) -> str:

@@ -1,0 +1,118 @@
+CANLI KURALLARIN 1 YILLIK SINAVI · 2025-11-03 – 2026-11-03 · NET % (+5/−8, 16:00) · eğitim < 2026-06-11 ≤ sınav
+✓ iki dönemde artı · ✗ iki dönemde eksi · 'toplam kâr değişimi' = elenen grubun toplamının tersi (artı = kural kârı artırır)
+
+== TÜM dolan yüksek işlemleri ==
+  HEPSİ                                n=6888  ort  -0.68  eğitim  -0.68  sınav  -0.68  kârlı % 61  toplam  -4694.8  artı ay 0/13 ✗
+
+  gün > %23
+    elenecek grup                      n=1336  ort  -1.66  eğitim  -1.41  sınav  -2.04  kârlı % 60  toplam  -2215.7  artı ay 0/13 ✗
+    kalan (kural uygulanırsa)          n=5552  ort  -0.45  eğitim  -0.50  sınav  -0.38  kârlı % 61  toplam  -2479.1  artı ay 2/13 ✗
+    → ortalama -0.68 → -0.45 · toplam kâr değişimi +2215.7 · işlem 6888 → 5552
+
+  RSI sinyal > 70
+    elenecek grup                      n=3616  ort  -1.08  eğitim  -1.06  sınav  -1.11  kârlı % 59  toplam  -3916.5  artı ay 1/13 ✗
+    kalan (kural uygulanırsa)          n=3272  ort  -0.24  eğitim  -0.25  sınav  -0.22  kârlı % 64  toplam   -778.4  artı ay 3/13 ✗
+    → ortalama -0.68 → -0.24 · toplam kâr değişimi +3916.5 · işlem 6888 → 3272
+
+  RSI sinyal > 75
+    elenecek grup                      n=2080  ort  -1.05  eğitim  -1.16  sınav  -0.90  kârlı % 59  toplam  -2188.6  artı ay 0/13 ✗
+    kalan (kural uygulanırsa)          n=4808  ort  -0.52  eğitim  -0.47  sınav  -0.59  kârlı % 62  toplam  -2506.3  artı ay 1/13 ✗
+    → ortalama -0.68 → -0.52 · toplam kâr değişimi +2188.6 · işlem 6888 → 4808
+
+  EMA50'den > %13 uzak
+    elenecek grup                      n= 765  ort  -2.21  eğitim  -2.24  sınav  -2.18  kârlı % 58  toplam  -1693.3  artı ay 0/13 ✗
+    kalan (kural uygulanırsa)          n=6123  ort  -0.49  eğitim  -0.50  sınav  -0.48  kârlı % 62  toplam  -3001.6  artı ay 1/13 ✗
+    → ortalama -0.68 → -0.49 · toplam kâr değişimi +1693.3 · işlem 6888 → 6123
+
+  hacim > 12× son 30 mum
+    elenecek grup                      n=1975  ort  -1.15  eğitim  -1.28  sınav  -0.97  kârlı % 59  toplam  -2268.2  artı ay 1/13 ✗
+    kalan (kural uygulanırsa)          n=4913  ort  -0.49  eğitim  -0.44  sınav  -0.57  kârlı % 62  toplam  -2426.7  artı ay 2/13 ✗
+    → ortalama -0.68 → -0.49 · toplam kâr değişimi +2268.2 · işlem 6888 → 4913
+
+  ATR > %3
+    elenecek grup                      n= 704  ort  -1.86  eğitim  -2.26  sınav  -1.40  kârlı % 62  toplam  -1312.7  artı ay 1/13 ✗
+    kalan (kural uygulanırsa)          n=6184  ort  -0.55  eğitim  -0.51  sınav  -0.59  kârlı % 61  toplam  -3382.2  artı ay 1/13 ✗
+    → ortalama -0.68 → -0.55 · toplam kâr değişimi +1312.7 · işlem 6888 → 6184
+
+  son 10 mum ort. aralık > %3
+    elenecek grup                      n= 778  ort  -1.91  eğitim  -1.93  sınav  -1.89  kârlı % 62  toplam  -1484.5  artı ay 1/13 ✗
+    kalan (kural uygulanırsa)          n=6110  ort  -0.53  eğitim  -0.54  sınav  -0.51  kârlı % 61  toplam  -3210.4  artı ay 1/13 ✗
+    → ortalama -0.68 → -0.53 · toplam kâr değişimi +1484.5 · işlem 6888 → 6110
+
+  BB genişlik > %19
+    elenecek grup                      n= 691  ort  -2.12  eğitim  -2.34  sınav  -1.88  kârlı % 60  toplam  -1467.9  artı ay 0/13 ✗
+    kalan (kural uygulanırsa)          n=6197  ort  -0.52  eğitim  -0.51  sınav  -0.53  kârlı % 61  toplam  -3226.9  artı ay 1/13 ✗
+    → ortalama -0.68 → -0.52 · toplam kâr değişimi +1467.9 · işlem 6888 → 6197
+
+  ADX > 32
+    elenecek grup                      n=1385  ort  -0.96  eğitim  -0.90  sınav  -1.06  kârlı % 59  toplam  -1336.4  artı ay 1/13 ✗
+    kalan (kural uygulanırsa)          n=5503  ort  -0.61  eğitim  -0.63  sınav  -0.59  kârlı % 62  toplam  -3358.4  artı ay 1/13 ✗
+    → ortalama -0.68 → -0.61 · toplam kâr değişimi +1336.4 · işlem 6888 → 5503
+
+  dolum ≤ 4 dk
+    elenecek grup                      n=2685  ort  -0.97  eğitim  -1.19  sınav  -0.70  kârlı % 63  toplam  -2607.3  artı ay 1/13 ✗
+    kalan (kural uygulanırsa)          n=4203  ort  -0.50  eğitim  -0.38  sınav  -0.66  kârlı % 60  toplam  -2087.5  artı ay 2/13 ✗
+    → ortalama -0.68 → -0.50 · toplam kâr değişimi +2607.3 · işlem 6888 → 4203
+
+  sinyal mumu üst fitil %14–41
+    elenecek grup                      n=1701  ort  -0.98  eğitim  -1.00  sınav  -0.95  kârlı % 61  toplam  -1663.0  artı ay 1/13 ✗
+    kalan (kural uygulanırsa)          n=5187  ort  -0.58  eğitim  -0.58  sınav  -0.59  kârlı % 61  toplam  -3031.8  artı ay 1/13 ✗
+    → ortalama -0.68 → -0.58 · toplam kâr değişimi +1663.0 · işlem 6888 → 5187
+
+== MEVCUT GİR (gün ≤20 · 11:30+ · kırmızı ≤0,43) ==
+  HEPSİ                                n= 723  ort  +1.03  eğitim  +1.06  sınav  +0.99  kârlı % 66  toplam   +741.3  artı ay 13/13 ✓
+
+  gün > %23
+    elenecek grup                      n=   0  (az)
+    kalan (kural uygulanırsa)          n= 723  ort  +1.03  eğitim  +1.06  sınav  +0.99  kârlı % 66  toplam   +741.3  artı ay 13/13 ✓
+    → ortalama +1.03 → +1.03 · toplam kâr değişimi -0.0 · işlem 723 → 723
+
+  RSI sinyal > 70
+    elenecek grup                      n= 317  ort  +0.76  eğitim  +0.69  sınav  +0.85  kârlı % 62  toplam   +239.8  artı ay 10/13 ✓
+    kalan (kural uygulanırsa)          n= 406  ort  +1.24  eğitim  +1.41  sınav  +1.08  kârlı % 68  toplam   +501.5  artı ay 13/13 ✓
+    → ortalama +1.03 → +1.24 · toplam kâr değişimi -239.8 · işlem 723 → 406
+
+  RSI sinyal > 75
+    elenecek grup                      n= 172  ort  +1.24  eğitim  +1.02  sınav  +1.57  kârlı % 67  toplam   +213.1  artı ay 11/13 ✓
+    kalan (kural uygulanırsa)          n= 551  ort  +0.96  eğitim  +1.07  sınav  +0.85  kârlı % 65  toplam   +528.3  artı ay 12/13 ✓
+    → ortalama +1.03 → +0.96 · toplam kâr değişimi -213.1 · işlem 723 → 551
+
+  EMA50'den > %13 uzak
+    elenecek grup                      n=  23  ort  -0.56  eğitim  -2.03  sınav  +1.35  kârlı % 57  toplam    -13.0  artı ay 5/9
+    kalan (kural uygulanırsa)          n= 700  ort  +1.08  eğitim  +1.17  sınav  +0.98  kârlı % 66  toplam   +754.3  artı ay 13/13 ✓
+    → ortalama +1.03 → +1.08 · toplam kâr değişimi +13.0 · işlem 723 → 700
+
+  hacim > 12× son 30 mum
+    elenecek grup                      n= 145  ort  +0.63  eğitim  +0.46  sınav  +0.84  kârlı % 61  toplam    +90.9  artı ay 8/12 ✓
+    kalan (kural uygulanırsa)          n= 578  ort  +1.13  eğitim  +1.22  sınav  +1.03  kârlı % 67  toplam   +650.5  artı ay 13/13 ✓
+    → ortalama +1.03 → +1.13 · toplam kâr değişimi -90.9 · işlem 723 → 578
+
+  ATR > %3
+    elenecek grup                      n=  21  ort  +0.32  eğitim  -0.02  sınav  +0.62  kârlı % 62  toplam     +6.6  artı ay 5/10
+    kalan (kural uygulanırsa)          n= 702  ort  +1.05  eğitim  +1.08  sınav  +1.01  kârlı % 66  toplam   +734.7  artı ay 13/13 ✓
+    → ortalama +1.03 → +1.05 · toplam kâr değişimi -6.6 · işlem 723 → 702
+
+  son 10 mum ort. aralık > %3
+    elenecek grup                      n=  11  (az)
+    kalan (kural uygulanırsa)          n= 712  ort  +1.09  eğitim  +1.12  sınav  +1.05  kârlı % 66  toplam   +773.0  artı ay 13/13 ✓
+    → ortalama +1.03 → +1.09 · toplam kâr değişimi +31.7 · işlem 723 → 712
+
+  BB genişlik > %19
+    elenecek grup                      n=  20  ort  -0.81  eğitim  -0.60  sınav  -1.20  kârlı % 60  toplam    -16.2  artı ay 5/10 ✗
+    kalan (kural uygulanırsa)          n= 703  ort  +1.08  eğitim  +1.11  sınav  +1.04  kârlı % 66  toplam   +757.6  artı ay 13/13 ✓
+    → ortalama +1.03 → +1.08 · toplam kâr değişimi +16.2 · işlem 723 → 703
+
+  ADX > 32
+    elenecek grup                      n=  87  ort  +0.57  eğitim  +0.39  sınav  +0.79  kârlı % 60  toplam    +49.3  artı ay 8/13 ✓
+    kalan (kural uygulanırsa)          n= 636  ort  +1.09  eğitim  +1.15  sınav  +1.02  kârlı % 67  toplam   +692.1  artı ay 12/13 ✓
+    → ortalama +1.03 → +1.09 · toplam kâr değişimi -49.3 · işlem 723 → 636
+
+  dolum ≤ 4 dk
+    elenecek grup                      n= 105  ort  +1.08  eğitim  +0.91  sınav  +1.25  kârlı % 70  toplam   +113.1  artı ay 10/13 ✓
+    kalan (kural uygulanırsa)          n= 618  ort  +1.02  eğitim  +1.08  sınav  +0.95  kârlı % 65  toplam   +628.2  artı ay 12/13 ✓
+    → ortalama +1.03 → +1.02 · toplam kâr değişimi -113.1 · işlem 723 → 618
+
+  sinyal mumu üst fitil %14–41
+    elenecek grup                      n=  96  ort  +0.76  eğitim  +0.86  sınav  +0.67  kârlı % 71  toplam    +72.7  artı ay 8/12 ✓
+    kalan (kural uygulanırsa)          n= 627  ort  +1.07  eğitim  +1.08  sınav  +1.05  kârlı % 65  toplam   +668.6  artı ay 13/13 ✓
+    → ortalama +1.03 → +1.07 · toplam kâr değişimi -72.7 · işlem 723 → 627

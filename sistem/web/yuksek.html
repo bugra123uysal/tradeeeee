@@ -245,6 +245,7 @@ function kartGuncelle(c, s, pencere) {
   if (kal) et.push(kal);
   const onc = oncelikYazi(s);
   if (onc) et.push(onc);
+  if (s.karar && s.uzama) et.push("⚠ aşırı uzamış: " + s.uzama);  // sistem/yuksek.uzama (30 Kas 2026), eleme yapmaz
   if (s.mom5 != null) et.push("5 mum " + isaretli(s.mom5));
   if (s.hacim_kat != null) et.push("hacim " + s.hacim_kat.toFixed(1) + "x");
   if (s.kirmizi != null && s.dolum_dk != null) et.push("geri çekilmede kırmızı %" + Math.round(s.kirmizi * 100));

@@ -406,6 +406,7 @@ class Takipci:
             x.obv_ustu, x.kijun_ustu = Y.kalite(hk, lk, ck, vk)
             _, os_, hs, ls, cs, vs = m.diziler(x.al_dk)          # sinyal mumu dahil
             x.atr_y = Y.atr_yuzde(hs, ls, cs, os_, vs)
+            x.uzama = Y.uzama(hs, ls, cs)
         if x.alma:
             log.info("⚪ %s geri çekilme doldu @ %.4g ama ALMA: %s", x.sym, x.dolum_fiyat, x.alma)
         else:

@@ -82,6 +82,38 @@ def atr_yuzde(h, l, c, o, v) -> float | None:
     return None if not np.isfinite(a) or not c[-1] else float(a / c[-1] * 100)
 
 
+# GİR 'aşırı uzamış' uyarısı (30 Kas 2026, backtest/canli_kural_testi.py): sinyal mumunda fiyat EMA50'den > %13 uzak
+# VEYA BB genişliği > %19 VEYA son 10 mumun ort. (yüksek−düşük)/kapanış > %3 olan GİR'ler 1 yılda (n=37/723)
+# ort −0,87 (eğitim −1,34 / sınav −0,18, 5/11 ay artı); kalan 686 GİR +1,13. Az örnek → ELEMEZ, sadece uyarı.
+# Canlıda (9–27 Kas, tüm dolanlar) aynı gruplar −4,3…−5,1. Kapatmak için UZAMA_E50 = UZAMA_BB = UZAMA_ARALIK = None.
+UZAMA_E50: float | None = 13.0
+UZAMA_BB: float | None = 19.0
+UZAMA_ARALIK: float | None = 3.0
+UZAMA_ARALIK_MUM = 10
+
+
+def uzama(h, l, c) -> str | None:
+    """Sinyal mumunda (son mum) aşırı uzama nedenleri, '; ' ile; '' = uzamamış; yeterli mum yoksa None."""
+    c = np.asarray(c, float)
+    if len(c) < max(S.EMA_LEN, S.BB_LEN, UZAMA_ARALIK_MUM):
+        return None
+    h, l = np.asarray(h, float), np.asarray(l, float)
+    e50 = S.ema(c, S.EMA_LEN)[-1]
+    mid = S.sma(c, S.BB_LEN)[-1]
+    bbw = 2 * S.BB_MULT * S.stdev(c, S.BB_LEN)[-1] / mid * 100
+    n = UZAMA_ARALIK_MUM
+    aralik = float(((h[-n:] - l[-n:]) / c[-n:]).mean() * 100)
+    e50_uz = (c[-1] / e50 - 1) * 100
+    neden = []
+    if UZAMA_E50 is not None and e50_uz > UZAMA_E50:
+        neden.append(f"EMA50'den %{e50_uz:.0f} uzak")
+    if UZAMA_BB is not None and bbw > UZAMA_BB:
+        neden.append(f"BB %{bbw:.0f} geniş")
+    if UZAMA_ARALIK is not None and aralik > UZAMA_ARALIK:
+        neden.append(f"mumlar çok oynak (%{aralik:.1f})")
+    return "; ".join(neden)
+
+
 def oncelik(gs) -> tuple[bool | None, list[str]]:
     """(güçlü mü, zayıflık nedenleri). ATR bilinmiyorsa (None, [])."""
     if ONCELIK_ATR is not None and gs.atr_y is None:
