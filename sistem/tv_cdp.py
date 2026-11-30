@@ -44,10 +44,15 @@ def evaluate(js: str, port: int = 9222, timeout: int = 60):
             msg = json.loads(ws.recv())
             if msg.get("id") != 1:
                 continue
+            if "error" in msg:          # 30 Kas: sayfa yüklenirken CDP hata yanıtı → KeyError takipçiyi düşürdü
+                raise TVError(f"CDP hatası: {msg['error'].get('message')}")
             res = msg.get("result", {})
             if "exceptionDetails" in res:
                 raise TVError(f"sayfa hatası: {res['exceptionDetails'].get('text')}")
-            return json.loads(res["result"]["value"])
+            deger = res.get("result", {}).get("value")
+            if not isinstance(deger, str):
+                raise TVError(f"beklenmeyen yanıt (sayfa hazır değil?): {str(res)[:200]}")
+            return json.loads(deger)
     except (websocket.WebSocketException, OSError) as e:
         raise TVError(f"TradingView yanıt vermedi: {e}") from e
     finally:
