@@ -1,0 +1,158 @@
+Liste: TradingView en çok yükselenler ilk 100 · liste günü 2026-12-10 · veri 2026-11-03–2026-12-10 · 91 hissede 1 dk veri. Maliyet %0.7. İşlem başı NET %.
+
+══ LİSTE GÜNÜ (seçim yanlılığı: hisseler o gün yükseldiği için listede)
+                          sinyal  GİR   ort  toplam  kazan%  medyan  en kötü  hisse
+sistem                                                                             
+A eski yüksek GİR             46    0   NaN    0.00     NaN     NaN      NaN      0
+B yüksek GİR 2                30    1  6.12    6.12  100.00    6.12     6.12      1
+V2 5dk açık · ATR geri        33   24 -0.44  -10.57   45.83   -1.11    -3.86     14
+V2 5dk kapalı · ATR geri      42   31 -0.12   -3.84   48.39   -1.16    -3.99     18 
+
+══ ÖNCEKİ GÜNLER (aynı hisselerin sıradan günleri — daha adil)
+                          sinyal  GİR   ort  toplam  kazan%  medyan  en kötü  hisse
+sistem                                                                             
+A eski yüksek GİR            282   17  2.01   34.20   70.59    4.30    -8.70     14
+B yüksek GİR 2               165   30  1.51   45.36   70.00    4.30   -10.26     23
+V2 5dk açık · ATR geri       342  280 -0.69 -193.18   33.93   -1.10   -13.81     37
+V2 5dk kapalı · ATR geri     469  381 -0.74 -281.98   30.97   -1.16   -13.81     38 
+
+══ TÜMÜ
+                          sinyal  GİR   ort  toplam  kazan%  medyan  en kötü  hisse
+sistem                                                                             
+A eski yüksek GİR            328   17  2.01   34.20   70.59    4.30    -8.70     14
+B yüksek GİR 2               195   31  1.66   51.47   70.97    4.30   -10.26     23
+V2 5dk açık · ATR geri       375  304 -0.67 -203.74   34.87   -1.10   -13.81     38
+V2 5dk kapalı · ATR geri     511  412 -0.69 -285.82   32.28   -1.16   -13.81     39 
+
+══ LİSTE GÜNÜ — hisse hisse grafik özeti ve sinyaller
+CNEY   gap=161.8 pm_tepe=236.1 tepe=700.3 tepe_saat=15.5 kapanis=594.6 tepeden=-13.2 vwap_ustu=E rvol=2865.6 rsi_max=84.3 atr_y=4.8
+YSXT   gap=11.3 pm_tepe=11.3 tepe=768.1 tepe_saat=13.6 kapanis=545.4 tepeden=-25.7 vwap_ustu=E rvol=1600.6 rsi_max=93.8 atr_y=7.3
+       A eski yüksek GİR: 09:33 gün%22 ALMA (saat/gün)
+OLOX   gap=66.3 pm_tepe=152.3 tepe=207.8 tepe_saat=9.9 kapanis=125.0 tepeden=-26.9 vwap_ustu=H rvol=139.0 rsi_max=81.7 atr_y=2.9
+       A eski yüksek GİR: 08:00 gün%27 ALMA (saat/gün)
+TOPP   gap=57.3 pm_tepe=124.2 tepe=150.3 tepe_saat=14.8 kapanis=119.3 tepeden=-12.4 vwap_ustu=E rvol=9.6 rsi_max=86.1 atr_y=2.5
+JUNS   gap=1.4 pm_tepe=13.6 tepe=139.5 tepe_saat=12.3 kapanis=108.9 tepeden=-12.8 vwap_ustu=E rvol=749.6 rsi_max=83.4 atr_y=4.2
+AURE   gap=2.0 pm_tepe=10.8 tepe=102.0 tepe_saat=13.6 kapanis=73.4 tepeden=-14.2 vwap_ustu=E rvol=10.1 rsi_max=77.2 atr_y=2.9
+HDRN   gap=5.6 pm_tepe=23.9 tepe=59.2 tepe_saat=14.3 kapanis=54.5 tepeden=-3.0 vwap_ustu=E rvol=2.2 rsi_max=78.6 atr_y=2.2
+       A eski yüksek GİR: 10:17 gün%19 ALMA (saat/gün) · B yüksek GİR 2: 11:48 gün%24 ALMA (saat/gün)
+YDKG   gap=3.4 pm_tepe=6.4 tepe=82.1 tepe_saat=11.4 kapanis=47.3 tepeden=-19.1 vwap_ustu=H rvol=272.0 rsi_max=88.5 atr_y=3.6
+LICN   gap=27.9 pm_tepe=78.3 tepe=50.0 tepe_saat=10.0 kapanis=42.8 tepeden=-4.8 vwap_ustu=E rvol=0.9 rsi_max=82.8 atr_y=0.9
+       B yüksek GİR 2: 12:58 gün%39 ALMA (saat/gün)
+NXL    gap=6.6 pm_tepe=73.8 tepe=65.6 tepe_saat=15.2 kapanis=42.6 tepeden=-13.9 vwap_ustu=E rvol=536.3 rsi_max=85.9 atr_y=2.0
+       A eski yüksek GİR: 13:05 gün%34 ALMA (saat/gün) · B yüksek GİR 2: 13:05 gün%34 ALMA (saat/gün)
+NCT    gap=5.4 pm_tepe=— tepe=71.0 tepe_saat=12.7 kapanis=39.4 tepeden=-18.5 vwap_ustu=H rvol=1.1 rsi_max=79.1 atr_y=2.0
+       A eski yüksek GİR: 11:17 gün%37 ALMA (saat/gün)
+SPWR   gap=-3.7 pm_tepe=1.7 tepe=42.5 tepe_saat=15.6 kapanis=39.1 tepeden=-2.4 vwap_ustu=E rvol=1.2 rsi_max=92.3 atr_y=1.2
+       A eski yüksek GİR: 14:25 gün%15 dolmadı · B yüksek GİR 2: 14:51 gün%29 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 14:20 gün%11 dolmadı · V2 5dk açık · ATR geri: 14:20 gün%11 dolmadı
+APUS   gap=-3.1 pm_tepe=25.6 tepe=53.7 tepe_saat=14.7 kapanis=33.4 tepeden=-13.2 vwap_ustu=E rvol=0.8 rsi_max=81.8 atr_y=1.5
+       A eski yüksek GİR: 10:36 gün%10 ALMA (saat/gün) · B yüksek GİR 2: 11:50 gün%11 dolmadı · V2 5dk kapalı · ATR geri: 10:36 gün%10 GİR -2.8 · V2 5dk kapalı · ATR geri: 11:52 gün%12 dolmadı · V2 5dk kapalı · ATR geri: 12:10 gün%17 GİR -2.3 · V2 5dk açık · ATR geri: 10:36 gün%10 GİR -2.8 · V2 5dk açık · ATR geri: 11:52 gün%12 dolmadı · V2 5dk açık · ATR geri: 12:10 gün%17 GİR -2.3
+AXG    gap=0.5 pm_tepe=10.9 tepe=44.4 tepe_saat=15.1 kapanis=33.0 tepeden=-7.9 vwap_ustu=E rvol=4.6 rsi_max=91.9 atr_y=1.2
+       A eski yüksek GİR: 12:49 gün%19 dolmadı · B yüksek GİR 2: 11:48 gün%5 dolmadı
+VNDA   gap=39.7 pm_tepe=47.0 tepe=42.1 tepe_saat=9.6 kapanis=31.1 tepeden=-7.7 vwap_ustu=H rvol=15.1 rsi_max=81.6 atr_y=0.5
+       A eski yüksek GİR: 07:30 gün%36 ALMA (saat/gün)
+XHLD   gap=-2.2 pm_tepe=5.0 tepe=33.6 tepe_saat=15.5 kapanis=29.9 tepeden=-2.8 vwap_ustu=E rvol=5.4 rsi_max=79.5 atr_y=1.2
+       A eski yüksek GİR: 10:25 gün%6 ALMA (saat/gün) · B yüksek GİR 2: 13:04 gün%11 dolmadı
+AIOK   gap=-1.4 pm_tepe=0.5 tepe=34.7 tepe_saat=11.6 kapanis=28.8 tepeden=-4.4 vwap_ustu=E rvol=3.4 rsi_max=91.3 atr_y=1.4
+       A eski yüksek GİR: 11:28 gün%35 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 11:21 gün%24 GİR +5.0
+FEIM   gap=25.8 pm_tepe=25.6 tepe=33.3 tepe_saat=10.2 kapanis=28.0 tepeden=-4.0 vwap_ustu=E rvol=6.0 rsi_max=75.5 atr_y=0.5
+NANO   gap=-2.8 pm_tepe=— tepe=38.5 tepe_saat=10.2 kapanis=26.8 tepeden=-8.4 vwap_ustu=E rvol=2.7 rsi_max=68.9 atr_y=1.2
+SDA    gap=6.9 pm_tepe=30.6 tepe=39.7 tepe_saat=14.8 kapanis=26.5 tepeden=-9.4 vwap_ustu=E rvol=10.8 rsi_max=74.6 atr_y=2.0
+       A eski yüksek GİR: 09:55 gün%11 ALMA (saat/gün) · B yüksek GİR 2: 11:58 gün%26 ALMA (saat/gün)
+BIOA   gap=3.7 pm_tepe=8.2 tepe=38.2 tepe_saat=10.5 kapanis=26.5 tepeden=-8.5 vwap_ustu=H rvol=6.1 rsi_max=83.0 atr_y=0.5
+       A eski yüksek GİR: 09:36 gün%21 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 09:30 gün%12 dolmadı · V2 5dk kapalı · ATR geri: 09:51 gün%24 GİR +5.9 · V2 5dk açık · ATR geri: 09:51 gün%24 GİR +5.9
+NTHI   gap=-0.4 pm_tepe=2.2 tepe=30.3 tepe_saat=14.6 kapanis=25.1 tepeden=-4.0 vwap_ustu=E rvol=1.1 rsi_max=83.3 atr_y=1.1
+       A eski yüksek GİR: 11:45 gün%17 dolmadı · B yüksek GİR 2: 11:45 gün%17 dolmadı · V2 5dk kapalı · ATR geri: 10:21 gün%17 GİR -3.0 · V2 5dk kapalı · ATR geri: 11:45 gün%17 dolmadı · V2 5dk kapalı · ATR geri: 12:24 gün%24 GİR +2.3 · V2 5dk açık · ATR geri: 10:21 gün%17 GİR -3.0 · V2 5dk açık · ATR geri: 11:45 gün%17 dolmadı · V2 5dk açık · ATR geri: 12:24 gün%24 GİR +2.3
+MATW   gap=18.6 pm_tepe=21.9 tepe=23.3 tepe_saat=10.8 kapanis=22.7 tepeden=-0.5 vwap_ustu=E rvol=4.0 rsi_max=70.8 atr_y=0.2
+       A eski yüksek GİR: 10:16 gün%22 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 10:11 gün%21 dolmadı · V2 5dk kapalı · ATR geri: 10:43 gün%23 GİR -1.4 · V2 5dk kapalı · ATR geri: 12:54 gün%21 GİR -1.2 · V2 5dk açık · ATR geri: 10:11 gün%21 dolmadı · V2 5dk açık · ATR geri: 10:43 gün%23 GİR -1.4 · V2 5dk açık · ATR geri: 15:34 gün%22 GİR -1.1
+ZCMD   gap=6.3 pm_tepe=61.9 tepe=35.9 tepe_saat=15.4 kapanis=22.3 tepeden=-10.0 vwap_ustu=E rvol=3.5 rsi_max=83.5 atr_y=1.8
+       A eski yüksek GİR: 14:54 gün%27 ALMA (saat/gün) · B yüksek GİR 2: 13:44 gün%26 ALMA (saat/gün)
+BNKK   gap=1.4 pm_tepe=10.7 tepe=34.0 tepe_saat=14.0 kapanis=21.8 tepeden=-9.1 vwap_ustu=E rvol=2.5 rsi_max=78.2 atr_y=1.9
+       A eski yüksek GİR: 11:19 gün%22 ALMA (saat/gün) · B yüksek GİR 2: 13:42 gün%22 ALMA (saat/gün)
+WBUY   gap=11.6 pm_tepe=14.4 tepe=25.2 tepe_saat=12.0 kapanis=20.2 tepeden=-3.9 vwap_ustu=E rvol=0.2 rsi_max=77.9 atr_y=1.1
+PRSO   gap=-2.5 pm_tepe=6.0 tepe=31.4 tepe_saat=10.0 kapanis=20.1 tepeden=-8.6 vwap_ustu=H rvol=5.8 rsi_max=70.5 atr_y=1.2
+LBGJ   gap=-4.9 pm_tepe=-11.2 tepe=25.9 tepe_saat=9.9 kapanis=19.5 tepeden=-5.0 vwap_ustu=E rvol=1.0 rsi_max=79.6 atr_y=2.0
+       B yüksek GİR 2: 11:44 gün%24 ALMA (saat/gün)
+CYH    gap=-2.3 pm_tepe=-3.2 tepe=20.5 tepe_saat=13.8 kapanis=19.2 tepeden=-1.1 vwap_ustu=E rvol=1.4 rsi_max=89.9 atr_y=0.5
+       A eski yüksek GİR: 11:17 gün%15 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 11:17 gün%15 GİR +2.0 · V2 5dk kapalı · ATR geri: 15:12 gün%17 GİR -1.4 · V2 5dk açık · ATR geri: 11:17 gün%15 GİR +2.0
+MOBX   gap=18.1 pm_tepe=40.4 tepe=26.1 tepe_saat=9.6 kapanis=18.6 tepeden=-5.9 vwap_ustu=E rvol=2.1 rsi_max=83.1 atr_y=1.0
+       A eski yüksek GİR: 06:30 gün%13 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 09:33 gün%25 GİR -3.5
+QSPC   gap=3.9 pm_tepe=— tepe=24.4 tepe_saat=15.3 kapanis=16.9 tepeden=-6.0 vwap_ustu=E rvol=1.0 rsi_max=74.8 atr_y=0.7
+       A eski yüksek GİR: 13:07 gün%9 dolmadı · B yüksek GİR 2: 15:14 gün%21 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 15:19 gün%23 GİR -2.9 · V2 5dk açık · ATR geri: 15:19 gün%23 GİR -2.9
+WKSP   gap=7.9 pm_tepe=14.1 tepe=17.1 tepe_saat=10.8 kapanis=16.6 tepeden=-0.4 vwap_ustu=E rvol=0.7 rsi_max=70.2 atr_y=1.0
+       A eski yüksek GİR: 10:45 gün%17 ALMA (saat/gün) · B yüksek GİR 2: 14:52 gün%15 dolmadı
+PETS   gap=2.2 pm_tepe=18.2 tepe=20.4 tepe_saat=15.2 kapanis=16.6 tepeden=-3.2 vwap_ustu=E rvol=1.6 rsi_max=83.0 atr_y=0.7
+       A eski yüksek GİR: 10:48 gün%5 ALMA (saat/gün)
+HURA   gap=1.3 pm_tepe=3.3 tepe=16.8 tepe_saat=15.7 kapanis=16.4 tepeden=-0.4 vwap_ustu=E rvol=3.0 rsi_max=84.7 atr_y=0.8
+       A eski yüksek GİR: 13:55 gün%11 dolmadı · B yüksek GİR 2: 15:02 gün%14 dolmadı
+NCPL   gap=0.4 pm_tepe=12.6 tepe=31.2 tepe_saat=12.1 kapanis=16.1 tepeden=-11.5 vwap_ustu=H rvol=0.7 rsi_max=77.2 atr_y=1.4
+       A eski yüksek GİR: 09:43 gün%9 ALMA (saat/gün) · B yüksek GİR 2: 11:34 gün%21 ALMA (saat/gün)
+VRA    gap=18.0 pm_tepe=22.0 tepe=31.6 tepe_saat=9.5 kapanis=15.9 tepeden=-11.9 vwap_ustu=E rvol=4.3 rsi_max=85.5 atr_y=0.4
+       A eski yüksek GİR: 09:30 gün%24 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 09:30 gün%24 GİR -3.9 · V2 5dk kapalı · ATR geri: 14:33 gün%15 GİR -1.2 · V2 5dk kapalı · ATR geri: 15:10 gün%15 GİR -1.3 · V2 5dk açık · ATR geri: 09:30 gün%24 GİR -3.9 · V2 5dk açık · ATR geri: 14:33 gün%15 GİR -1.2 · V2 5dk açık · ATR geri: 15:10 gün%15 GİR -1.3
+TRNR   gap=-6.0 pm_tepe=5.7 tepe=32.9 tepe_saat=11.5 kapanis=15.9 tepeden=-12.8 vwap_ustu=E rvol=12.5 rsi_max=79.0 atr_y=3.0
+       B yüksek GİR 2: 14:52 gün%19 dolmadı
+VKTX   gap=-0.3 pm_tepe=0.6 tepe=18.3 tepe_saat=13.3 kapanis=15.7 tepeden=-2.2 vwap_ustu=E rvol=4.8 rsi_max=90.9 atr_y=0.5
+LNZA   gap=3.3 pm_tepe=5.5 tepe=25.2 tepe_saat=11.8 kapanis=15.5 tepeden=-7.7 vwap_ustu=E rvol=2.5 rsi_max=81.5 atr_y=1.1
+       A eski yüksek GİR: 11:17 gün%13 ALMA (saat/gün)
+IQST   gap=2.5 pm_tepe=7.4 tepe=15.8 tepe_saat=15.8 kapanis=15.4 tepeden=-0.4 vwap_ustu=E rvol=1.0 rsi_max=72.1 atr_y=1.5
+       A eski yüksek GİR: 15:47 gün%15 dolmadı · B yüksek GİR 2: 14:50 gün%8 dolmadı
+LCID   gap=0.4 pm_tepe=0.0 tepe=17.9 tepe_saat=15.6 kapanis=15.4 tepeden=-2.1 vwap_ustu=E rvol=2.1 rsi_max=89.4 atr_y=0.5
+       A eski yüksek GİR: 09:45 gün%6 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 09:40 gün%3 GİR +1.3 · V2 5dk kapalı · ATR geri: 11:34 gün%7 GİR +1.0 · V2 5dk kapalı · ATR geri: 11:52 gün%9 dolmadı · V2 5dk açık · ATR geri: 09:40 gün%3 GİR +1.3 · V2 5dk açık · ATR geri: 11:34 gün%7 GİR +1.0 · V2 5dk açık · ATR geri: 11:52 gün%9 dolmadı
+ZYN    gap=-3.1 pm_tepe=0.7 tepe=28.1 tepe_saat=10.9 kapanis=15.3 tepeden=-10.0 vwap_ustu=H rvol=0.2 rsi_max=76.6 atr_y=1.9
+       B yüksek GİR 2: 11:58 gün%21 ALMA (saat/gün)
+NRXP   gap=5.3 pm_tepe=8.0 tepe=20.8 tepe_saat=10.2 kapanis=15.2 tepeden=-4.6 vwap_ustu=H rvol=1.4 rsi_max=75.0 atr_y=0.4
+       A eski yüksek GİR: 09:39 gün%12 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 09:37 gün%9 dolmadı · V2 5dk kapalı · ATR geri: 11:26 gün%17 GİR +0.8 · V2 5dk açık · ATR geri: 09:37 gün%9 dolmadı · V2 5dk açık · ATR geri: 11:26 gün%17 GİR +0.8
+GLUE   gap=5.3 pm_tepe=8.5 tepe=22.1 tepe_saat=9.6 kapanis=15.2 tepeden=-5.6 vwap_ustu=H rvol=4.0 rsi_max=83.2 atr_y=0.3
+       A eski yüksek GİR: 09:30 gün%16 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 09:30 gün%16 GİR +3.8 · V2 5dk kapalı · ATR geri: 10:31 gün%18 GİR -2.0 · V2 5dk kapalı · ATR geri: 14:31 gün%16 dolmadı · V2 5dk açık · ATR geri: 09:35 gün%20 GİR -3.5 · V2 5dk açık · ATR geri: 10:31 gün%18 GİR -2.0 · V2 5dk açık · ATR geri: 14:31 gün%16 dolmadı
+JEM    gap=-8.5 pm_tepe=0.5 tepe=37.7 tepe_saat=15.2 kapanis=15.0 tepeden=-16.5 vwap_ustu=H rvol=1.0 rsi_max=92.0 atr_y=0.8
+       A eski yüksek GİR: 14:57 gün%7 dolmadı · B yüksek GİR 2: 14:57 gün%7 dolmadı
+PCSA   gap=1.6 pm_tepe=6.1 tepe=17.0 tepe_saat=9.7 kapanis=14.8 tepeden=-1.9 vwap_ustu=E rvol=2.4 rsi_max=67.4 atr_y=1.3
+EBON   gap=9.5 pm_tepe=52.5 tepe=40.5 tepe_saat=10.8 kapanis=13.9 tepeden=-18.9 vwap_ustu=H rvol=8.2 rsi_max=58.7 atr_y=6.0
+CULP   gap=12.2 pm_tepe=10.6 tepe=21.5 tepe_saat=9.7 kapanis=13.8 tepeden=-6.3 vwap_ustu=H rvol=5.7 rsi_max=82.6 atr_y=0.8
+NSTR   gap=3.8 pm_tepe=10.6 tepe=16.2 tepe_saat=9.9 kapanis=13.7 tepeden=-2.1 vwap_ustu=E rvol=0.4 rsi_max=68.7 atr_y=1.7
+VIVS   gap=1.4 pm_tepe=12.6 tepe=17.2 tepe_saat=14.9 kapanis=13.2 tepeden=-3.4 vwap_ustu=E rvol=0.0 rsi_max=66.0 atr_y=1.1
+RETO   gap=3.3 pm_tepe=23.7 tepe=39.9 tepe_saat=13.8 kapanis=13.2 tepeden=-19.1 vwap_ustu=H rvol=3.6 rsi_max=84.1 atr_y=1.7
+       A eski yüksek GİR: 05:02 gün%12 ALMA (saat/gün) · B yüksek GİR 2: 13:04 gün%17 dolmadı
+IEP    gap=-0.4 pm_tepe=1.2 tepe=13.1 tepe_saat=16.0 kapanis=13.1 tepeden=0.0 vwap_ustu=E rvol=0.8 rsi_max=81.2 atr_y=0.3
+       V2 5dk kapalı · ATR geri: 10:49 gün%6 GİR -1.3 · V2 5dk kapalı · ATR geri: 11:12 gün%6 GİR +0.1 · V2 5dk kapalı · ATR geri: 11:56 gün%8 GİR +0.1 · V2 5dk açık · ATR geri: 10:49 gün%6 GİR -1.3 · V2 5dk açık · ATR geri: 11:12 gün%6 GİR +0.1 · V2 5dk açık · ATR geri: 11:56 gün%8 GİR +0.1
+MDRN   gap=6.5 pm_tepe=— tepe=14.6 tepe_saat=15.9 kapanis=13.0 tepeden=-1.3 vwap_ustu=E rvol=0.2 rsi_max=80.1 atr_y=1.2
+       B yüksek GİR 2: 15:36 gün%6 dolmadı
+KTTA   gap=3.2 pm_tepe=12.2 tepe=17.2 tepe_saat=13.6 kapanis=12.9 tepeden=-3.7 vwap_ustu=E rvol=1.6 rsi_max=69.8 atr_y=1.8
+       A eski yüksek GİR: 15:49 gün%13 dolmadı · B yüksek GİR 2: 12:10 gün%7 dolmadı
+YFOR   gap=4.6 pm_tepe=8.4 tepe=15.0 tepe_saat=14.1 kapanis=12.8 tepeden=-1.9 vwap_ustu=E rvol=0.1 rsi_max=79.8 atr_y=0.7
+       A eski yüksek GİR: 10:46 gün%6 ALMA (saat/gün)
+SKIL   gap=2.0 pm_tepe=— tepe=40.9 tepe_saat=13.5 kapanis=12.8 tepeden=-20.0 vwap_ustu=H rvol=5.7 rsi_max=85.1 atr_y=2.2
+       A eski yüksek GİR: 14:13 gün%31 ALMA (saat/gün) · B yüksek GİR 2: 12:33 gün%26 ALMA (saat/gün)
+FFTT   gap=0.5 pm_tepe=0.5 tepe=15.1 tepe_saat=15.3 kapanis=11.5 tepeden=-3.1 vwap_ustu=E rvol=4.3 rsi_max=74.1 atr_y=0.5
+UP     gap=0.2 pm_tepe=— tepe=13.1 tepe_saat=14.2 kapanis=11.4 tepeden=-1.5 vwap_ustu=E rvol=1.4 rsi_max=79.0 atr_y=0.9
+MSS    gap=-1.9 pm_tepe=-0.9 tepe=11.2 tepe_saat=16.0 kapanis=11.2 tepeden=0.0 vwap_ustu=E rvol=0.0 rsi_max=73.5 atr_y=0.8
+FRNM   gap=9.6 pm_tepe=17.8 tepe=11.8 tepe_saat=9.5 kapanis=10.0 tepeden=-1.6 vwap_ustu=E rvol=1.9 rsi_max=81.9 atr_y=0.2
+       A eski yüksek GİR: 13:04 gün%6 dolmadı · V2 5dk kapalı · ATR geri: 15:42 gün%8 dolmadı · V2 5dk açık · ATR geri: 15:42 gün%8 dolmadı
+LAES   gap=14.0 pm_tepe=25.7 tepe=28.0 tepe_saat=10.0 kapanis=9.8 tepeden=-14.2 vwap_ustu=H rvol=1.4 rsi_max=72.9 atr_y=0.7
+       A eski yüksek GİR: 09:35 gün%22 ALMA (saat/gün) · V2 5dk kapalı · ATR geri: 09:36 gün%25 GİR -4.0
+NUR    gap=-2.9 pm_tepe=11.9 tepe=21.4 tepe_saat=9.9 kapanis=9.8 tepeden=-9.6 vwap_ustu=H rvol=0.1 rsi_max=73.6 atr_y=2.5
+       B yüksek GİR 2: 12:29 gün%15 GİR +6.1
+JACK   gap=-0.9 pm_tepe=-3.1 tepe=12.2 tepe_saat=15.6 kapanis=9.5 tepeden=-2.4 vwap_ustu=E rvol=2.5 rsi_max=86.4 atr_y=0.4
+       A eski yüksek GİR: 14:06 gün%7 dolmadı · V2 5dk kapalı · ATR geri: 11:06 gün%3 GİR +0.7 · V2 5dk kapalı · ATR geri: 14:04 gün%5 dolmadı · V2 5dk kapalı · ATR geri: 14:38 gün%8 GİR +0.3 · V2 5dk açık · ATR geri: 11:06 gün%3 GİR +0.7 · V2 5dk açık · ATR geri: 14:04 gün%5 dolmadı · V2 5dk açık · ATR geri: 14:38 gün%8 GİR +0.3
+BVC    gap=-13.4 pm_tepe=— tepe=48.0 tepe_saat=10.4 kapanis=9.4 tepeden=-26.1 vwap_ustu=H rvol=5.3 rsi_max=89.7 atr_y=4.3
+GUTS   gap=1.7 pm_tepe=6.7 tepe=10.1 tepe_saat=15.9 kapanis=9.2 tepeden=-0.8 vwap_ustu=E rvol=0.9 rsi_max=67.0 atr_y=0.9
+BRNX   gap=3.8 pm_tepe=11.2 tepe=58.7 tepe_saat=10.5 kapanis=9.1 tepeden=-31.2 vwap_ustu=H rvol=0.7 rsi_max=78.1 atr_y=1.6
+       A eski yüksek GİR: 10:24 gün%16 ALMA (saat/gün) · B yüksek GİR 2: 12:31 gün%23 ALMA (saat/gün)
+EZGO   gap=1.1 pm_tepe=1.9 tepe=10.2 tepe_saat=15.7 kapanis=9.1 tepeden=-1.0 vwap_ustu=E rvol=0.0 rsi_max=78.4 atr_y=0.9
+WWB    gap=0.0 pm_tepe=— tepe=14.2 tepe_saat=12.6 kapanis=8.8 tepeden=-4.7 vwap_ustu=H rvol=0.3 rsi_max=68.6 atr_y=1.2
+LOOP   gap=-1.6 pm_tepe=3.6 tepe=18.2 tepe_saat=12.6 kapanis=8.8 tepeden=-7.9 vwap_ustu=H rvol=0.4 rsi_max=69.6 atr_y=1.2
+       A eski yüksek GİR: 11:23 gün%5 ALMA (saat/gün) · B yüksek GİR 2: 11:43 gün%8 dolmadı
+INEO   gap=-0.0 pm_tepe=0.4 tepe=10.0 tepe_saat=10.2 kapanis=8.8 tepeden=-1.1 vwap_ustu=E rvol=1.1 rsi_max=77.3 atr_y=2.6
+RENT   gap=11.8 pm_tepe=17.4 tepe=36.6 tepe_saat=11.7 kapanis=8.7 tepeden=-20.5 vwap_ustu=H rvol=12.3 rsi_max=77.5 atr_y=1.3
+       A eski yüksek GİR: 11:10 gün%30 ALMA (saat/gün)
+MVST   gap=-1.8 pm_tepe=3.6 tepe=10.8 tepe_saat=9.9 kapanis=8.5 tepeden=-2.0 vwap_ustu=E rvol=0.4 rsi_max=84.3 atr_y=0.6
+       A eski yüksek GİR: 09:54 gün%8 ALMA (saat/gün)
+STAK   gap=0.9 pm_tepe=13.8 tepe=13.8 tepe_saat=12.9 kapanis=7.8 tepeden=-5.3 vwap_ustu=E rvol=0.3 rsi_max=80.8 atr_y=1.0
+       A eski yüksek GİR: 12:57 gün%9 dolmadı · B yüksek GİR 2: 12:57 gün%9 dolmadı · V2 5dk kapalı · ATR geri: 10:06 gün%2 GİR +2.7 · V2 5dk kapalı · ATR geri: 10:14 gün%5 GİR -2.4
+FOFO   gap=-5.9 pm_tepe=— tepe=9.3 tepe_saat=13.9 kapanis=7.4 tepeden=-1.7 vwap_ustu=E rvol=2.3 rsi_max=67.1 atr_y=1.8
+       A eski yüksek GİR: 13:38 gün%7 ALMA (sert geri çekilme) · B yüksek GİR 2: 13:38 gün%7 ALMA (sert geri çekilme) · V2 5dk kapalı · ATR geri: 13:30 gün%4 GİR +3.2 · V2 5dk kapalı · ATR geri: 13:52 gün%9 GİR +3.1 · V2 5dk açık · ATR geri: 13:30 gün%4 GİR +3.2
+LIQT   gap=-2.7 pm_tepe=— tepe=17.9 tepe_saat=10.7 kapanis=6.8 tepeden=-9.4 vwap_ustu=E rvol=0.5 rsi_max=62.7 atr_y=1.3
+       A eski yüksek GİR: 15:47 gün%8 dolmadı · B yüksek GİR 2: 15:47 gün%8 dolmadı
+RANI   gap=15.9 pm_tepe=54.3 tepe=39.3 tepe_saat=10.0 kapanis=6.3 tepeden=-23.7 vwap_ustu=H rvol=29.3 rsi_max=73.1 atr_y=0.8
+       A eski yüksek GİR: 10:56 gün%20 ALMA (saat/gün)
+ASYS   gap=-4.9 pm_tepe=1.3 tepe=13.7 tepe_saat=10.0 kapanis=4.6 tepeden=-8.0 vwap_ustu=H rvol=5.5 rsi_max=77.4 atr_y=0.4
+       V2 5dk kapalı · ATR geri: 12:27 gün%9 dolmadı · V2 5dk kapalı · ATR geri: 13:13 gün%10 GİR -1.5 · V2 5dk açık · ATR geri: 13:13 gün%10 GİR -1.5

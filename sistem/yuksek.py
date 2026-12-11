@@ -1,16 +1,11 @@
-"""'yüksek' sinyali — 11 Ara 2026'dan beri pine/yuksek_gir2.pine ("yüksek GİR 2", DENGELİ: hacim şartı açık) ile
-aynı kural. Eski kural (pine/yuksek.pine: BB/ADX Swing tetiği şart, saat sınırı yok) TETIK_SART = True,
-SINYAL_SAAT = None, ATR_MIN = None ile geri gelir. Siteye /yuksek sekmesi.
+"""'yüksek' sinyali — pine/yuksek.pine ile aynı kural (2 Kas 2026). Siteye /yuksek sekmesi.
 
-Sinyal (hisse başına günde en çok GUNLUK_MAX; SINYAL_SAAT–16:00 NY arasındaki İLK uyan mum):
-  gün değişimi %GUN_MIN–GUN_MAX · son 5 mum ≥ +%MOM_MIN · MACD histogramı > 0 ve artıyor · kapanış seans VWAP'ı
-  üstünde · hacim ≥ HACIM_KAT × önceki 30 mum ort. · Bollinger genişliği ≥ %BBW_MIN · ATR(14) ≥ fiyatın %ATR_MIN'i
+Sinyal (günde en çok GUNLUK_MAX, hepsi aynı 1 dk mumda):
+  Swing 5dk AL'ı (BB kesişi / ADX başlangıcı) · gün değişimi %GUN_MIN–GUN_MAX · son 5 mum ≥ +%MOM_MIN
+  · MACD histogramı > 0 ve artıyor · kapanış seans VWAP'ı üstünde · hacim ≥ HACIM_KAT × önceki 30 mum ort.
+  · Bollinger genişliği ≥ %BBW_MIN
 Sonra geri çekilme alışı (geri_al.degerlendir ile aynı): 30 dk içinde sinyal kapanışı −%5 → AL,
 hedef +%5, kapanış stopu −%8.
-
-1 yıl (backtest/yuksek_gelistir.py, Kas 2025–Kas 2026, maliyet %0,7, +5/−8 tam çıkış, işlem başı NET %):
-  eski yüksek GİR 1343 işlem +0,94 · bu kural (dengeli) 2027 işlem +1,16 (eğitim +1,04 / sınav +1,29), 13/13 ay,
-  günde ~8. Kanıt değil.
 """
 from __future__ import annotations
 
@@ -27,15 +22,6 @@ MOM_MIN = 2.0
 HACIM_KAT = 2.0
 BBW_MIN = 3.0
 GUNLUK_MAX = 1
-# yüksek GİR 2 (11 Ara 2026, kullanıcı: dengeli + canlıda tam geçiş). None / False = o şart kapalı.
-TETIK_SART = False                              # BB üst kesişi / ADX>25 başlangıcı (Swing 5dk AL'ı) şartı
-HACIM_SART = True                               # dengeli: hacim ≥ HACIM_KAT × (False = geniş, günde ~15 sinyal)
-ATR_MIN: float | None = 1.0                     # ATR(14) / kapanış % en az
-SINYAL_SAAT: tuple[int, int] | None = (11, 30)  # sinyal bu saatten (NY) önce ARANMAZ — sabah sinyali günü kapatmaz
-SINYAL_SON = (16, 0)
-# TradingView alarmları eski 'yüksek' Pine'ından gelir (yeni kurala uymaz) → GİR'e alınmaz; Python taraması tüm piyasayı
-# yeni kuralla tarıyor. True = eski davranış (alarm da GİR adayı olur).
-TV_ALARM = False
 # Ek filtre (3 Kas 2026, backtest/filtre_test.py, 43 gün): sinyal anında gün > %20 olanlar ort −%0,50
 # (9 haftanın 3'ü +); ≤ %20 olanlar ort +%1,06 (9/9 hafta +), gün ≥ %10 alt kümesinde +%0,93.
 # Sitede bu sinyaller "ALMA" diye işaretlenir (silinmez, ses/bildirim yok). Kapatmak için: None
@@ -229,39 +215,29 @@ def _ilerlet(gs, dks, o, h, l, c) -> None:
         gs.yari_dk = yari_dk if yari_dk is not None else gs.yari_dk
 
 
-def _saat_dk(saat: tuple[int, int]) -> int:
-    """04:00 NY'den dakika (gun_bas_dk 04:00 NY)."""
-    return (saat[0] - 4) * 60 + saat[1]
-
-
 def yuksek_sinyalleri(dks, o, h, l, c, v, g: S.Gostergeler, onceki: float, gun_bas_dk: int) -> list[int]:
-    """Günün 'yüksek' sinyal mum indeksleri (en çok GUNLUK_MAX). gun_bas_dk: bugün 04:00 NY epoch dakika."""
+    """Günün 'yüksek' sinyal mum indeksleri (en çok GUNLUK_MAX)."""
     bas = int(np.searchsorted(dks, gun_bas_dk))
     if not onceki or len(c) - bas < 6:
         return []
     mid = S.sma(c, S.BB_LEN)
     with np.errstate(invalid="ignore", divide="ignore"):
         bbw = (g.bb_up - mid) * 2 / mid * 100
-        atr_y = g.atr / c * 100
     vg, cg = v[bas:], c[bas:]
     vwap = np.full(len(c), np.nan)
     vwap[bas:] = np.cumsum(cg * vg) / np.maximum(np.cumsum(vg), 1e-9)
     hist = g.macd - g.macd_sig
-    ilk = gun_bas_dk + (_saat_dk(SINYAL_SAAT) if SINYAL_SAAT else 0)
-    son = gun_bas_dk + _saat_dk(SINYAL_SON)
-    adaylar = [i for i, _ in S.al_sinyalleri(c, g)] if TETIK_SART else range(len(c))
     out = []
-    for i in adaylar:
-        if i < bas or i < 31 or not ilk <= dks[i] < son:
+    for i, _ in S.al_sinyalleri(c, g):
+        if i < bas or i < 31:
             continue
         gun = (c[i] / onceki - 1) * 100
         kosul = (GUN_MIN <= gun <= GUN_MAX
                  and (c[i] / c[i - 5] - 1) * 100 >= MOM_MIN
                  and hist[i] > 0 and hist[i] > hist[i - 1]
                  and c[i] > vwap[i]
-                 and (not HACIM_SART or v[i] >= HACIM_KAT * v[i - 30:i].mean())
-                 and bbw[i] >= BBW_MIN
-                 and (ATR_MIN is None or atr_y[i] >= ATR_MIN))
+                 and v[i] >= HACIM_KAT * v[i - 30:i].mean()
+                 and bbw[i] >= BBW_MIN)
         if kosul:
             out.append(i)
             if len(out) >= GUNLUK_MAX:

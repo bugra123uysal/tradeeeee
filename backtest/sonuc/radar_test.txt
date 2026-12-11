@@ -1,0 +1,29 @@
+252 gün · radar anı = 09:45–15:30 her 5 dk, gün %5–20, sinyalden önce.
+
+── Puana göre (7 = tüm şartlar)
+          an  günde an  sinyal30 %  GİR30 %  30dk tepe ort %  30dk sonra kapanış ort %  30dk içinde +%5 %  lift
+puan                                                                                                           
+1       6052     24.02        2.23     0.08             1.45                      0.03               3.04  0.82
+2      91309    362.34        2.66     0.16             1.59                      0.10               6.06  0.97
+3     603712   2395.68        1.43     0.08             1.02                      0.02               1.95  0.52
+4     511737   2030.70        1.89     0.11             1.03                     -0.01               2.25  0.69
+5     193661    768.50        4.48     0.27             1.40                     -0.04               4.60  1.64
+6      74922    297.31       10.50     0.76             2.08                     -0.12               9.40  3.84
+7      26671    105.84       14.23     0.88             2.51                     -0.09              11.92  5.21 
+
+── Puan ≥ k listesi (radar eşiği seçimi)
+      günde an  sinyal30 %  GİR30 %  yakalanan sinyal payı %
+puan                                                        
+7       105.84       14.23     0.88                     9.21
+6       403.15       11.48     0.79                    28.30
+5      1171.64        6.89     0.45                    49.36
+4      3202.35        3.72     0.24                    72.88
+3      5598.03        2.74     0.17                    93.78
+2      5960.37        2.73     0.17                    99.67
+1      5984.38        2.73     0.17                   100.00 
+
+── GİR olan sinyaller: 1263 (ort R +0.94). Sinyalden ≥5 dk önce radarda görünme
+  puan ≥ 4: %58 önceden göründü · medyan öncü 32 dk · göründüyse R +0.86 / görünmediyse +1.05
+  puan ≥ 5: %57 önceden göründü · medyan öncü 31 dk · göründüyse R +0.86 / görünmediyse +1.05
+  puan ≥ 6: %50 önceden göründü · medyan öncü 30 dk · göründüyse R +0.88 / görünmediyse +1.00
+  puan ≥ 7: %28 önceden göründü · medyan öncü 30 dk · göründüyse R +1.17 / görünmediyse +0.85

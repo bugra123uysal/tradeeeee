@@ -13,10 +13,7 @@ def _seri(son_hacim=5000.0, son_fiyat=2.4, n=80):
     return np.arange(n), o, np.maximum(o, c) + 0.001, np.minimum(o, c) - 0.001, c, v
 
 
-OGLE = -500          # dks 0..79 → 04:00 NY'den 500–579. dk = 12:20–13:39 (sinyal penceresi içinde)
-
-
-def _calis(*seri, onceki=2.0, gun_bas=OGLE):
+def _calis(*seri, onceki=2.0, gun_bas=0):
     dks, o, h, l, c, v = seri
     g = S.gostergeler(o, h, l, c, v)
     return Y.yuksek_sinyalleri(dks, o, h, l, c, v, g, onceki, gun_bas)
@@ -37,33 +34,6 @@ def test_gun_degisimi_aralik_disindaysa_sinyal_yok():
 
 def test_gun_baslangicindan_once_sayilmaz():
     assert _calis(*_seri(), gun_bas=80) == []
-
-
-def test_sinyal_saatinden_once_aranmaz():
-    assert _calis(*_seri(), gun_bas=-400) == [79]       # son mum 04:00+479 dk = 11:59 → içinde
-    assert _calis(*_seri(), gun_bas=-300) == []         # son mum 10:19 → 11:30'dan önce
-
-
-def test_seans_bitince_aranmaz():
-    assert _calis(*_seri(), gun_bas=-620) == [79]       # 15:39
-    assert _calis(*_seri(), gun_bas=-700) == []         # 16:39
-
-
-def test_atr_dusukse_sinyal_yok(monkeypatch):
-    monkeypatch.setattr(Y, "ATR_MIN", 50.0)
-    assert _calis(*_seri()) == []
-
-
-def test_swing_tetigi_sart_degil(monkeypatch):
-    monkeypatch.setattr(S, "al_sinyalleri", lambda c, g: [])
-    assert _calis(*_seri()) == [79]
-    monkeypatch.setattr(Y, "TETIK_SART", True)
-    assert _calis(*_seri()) == []
-
-
-def test_hacim_sarti_kapatilabilir(monkeypatch):
-    monkeypatch.setattr(Y, "HACIM_SART", False)
-    assert _calis(*_seri(son_hacim=1500.0)) == [79]
 
 
 def test_gunde_en_cok_bir():

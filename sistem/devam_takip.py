@@ -1,8 +1,7 @@
 """Takipçi — TradingView 'yüksek' alarmları + Yükselme Adayları → site (http://127.0.0.1:8765) ve Telegram.
 
-  * 'yüksek' sinyali Python tüm piyasa taramasından gelir (11 Ara 2026'dan beri "yüksek GİR 2" dengeli kuralı,
-    sistem/yuksek.py); TradingView alarmları eski Pine'dan geldiği için yuksek.TV_ALARM = False iken alınmaz.
-    Geri çekilme alışı / yarı-yarı çıkış sistem/yuksek.py'de izlenir. GİR sadece sinyal sonrası seçimden geçenlere (yuksek.alma_nedeni: gün ≤ %20 ·
+  * 'yüksek' sinyali TradingView alarmından (sistem/tv_alarm.py) ve Python tüm piyasa taramasından gelir; geri
+    çekilme alışı / yarı-yarı çıkış sistem/yuksek.py'de izlenir. GİR sadece sinyal sonrası seçimden geçenlere (yuksek.alma_nedeni: gün ≤ %20 ·
     sinyal ≥ 11:30 · sakin geri çekilme), diğerleri gri "ALMA".
   * Yükselme Adayları: sistem/yukselme.py.
   * 8 Kas 2026: sitede görünmeyen eski iki takipçi kaldırıldı — "AL + 2–4 mum onayı" (Sinyal / onay_durumu) ve
@@ -35,6 +34,7 @@ from dotenv import load_dotenv
 
 from . import geri_al as G
 from . import kagit as K
+from . import radar as RD
 from . import sade as SD
 from . import yuksek as Y
 from . import yukselme as YU
@@ -213,6 +213,7 @@ class Takipci:
         self.py_bitti: set[str] = set()             # Python taramasında bugün kararı verilmiş hisseler (tekrar bakılmaz)
         self.sade: list[G.GeriSinyal] = []          # 'sade patlama' (sistem/sade.py) — SADECE kağıt hesap, Telegram yok
         self.sade_bitti: set[str] = set()
+        self.radar: list[RD.RadarSatiri] = []      # EARLY radar (sistem/radar.py): yüksek sinyaline yaklaşanlar
         self._yukle()
         self.kagit = K.KagitHesap(FILTER_DIR / "kagit.json")   # Alpaca KAĞIT hesap (sahte para), sistem/kagit.py
         self.kagit_sade = K.KagitHesap(FILTER_DIR / "kagit_sade.json", turler=(SD.TUR,), onek="KAGIT_SADE",
@@ -241,16 +242,16 @@ class Takipci:
         d = {"gun": str(self.gun), "guncel": datetime.now(NY).isoformat(timespec="seconds"),
              "izlenen": len(self.mumlar),
              "yuksek_kural": {"gun_min": Y.GUN_MIN, "gun_max": Y.GUN_MAX, "mom": Y.MOM_MIN, "hacim": Y.HACIM_KAT,
-                              "bbw": Y.BBW_MIN, "gunluk_max": Y.GUNLUK_MAX,
-                              "hacim_sart": Y.HACIM_SART, "tetik_sart": Y.TETIK_SART, "atr_min": Y.ATR_MIN,
-                              "sinyal_saat": _saat_yazi(Y.SINYAL_SAAT), "tv_alarm": Y.TV_ALARM, "pencere_dk": G.PENCERE_DK,
+                              "bbw": Y.BBW_MIN, "gunluk_max": Y.GUNLUK_MAX, "pencere_dk": G.PENCERE_DK,
                               "filtre_gun_max": Y.FILTRE_GUN_MAX, "hedef1": Y.HEDEF1, "hedef2": Y.HEDEF2,
                               "filtre_saat": _saat_yazi(Y.FILTRE_SAAT), "filtre_kirmizi_max": Y.FILTRE_KIRMIZI_MAX},
-             "yuksek_kaynak": "tradingview_alarm+python" if Y.TV_ALARM else "python",
+             "yuksek_kaynak": "tradingview_alarm",
              "yuksek": [{**asdict(x), "hedef": x.hedef, "stop": x.stop,
                          "hedef2": x.dolum_fiyat * (1 + Y.HEDEF2 / 100) if x.dolum_fiyat else None}
                         for x in self.yuksek],
              "sade": [{**asdict(x), "hedef": x.hedef, "stop": x.stop} for x in self.sade],
+             "radar": [asdict(x) for x in self.radar],
+             "radar_kural": {"min_puan": RD.MIN_PUAN, "sartlar": list(RD.SART_ADLARI.values())},
              "kagit_sade": self.kagit_sade.ozet() if hasattr(self, "kagit_sade") else None,
              "onceki": self.onceki, "kagit": self.kagit.ozet() if hasattr(self, "kagit") else None,
              "yukselme": self.yukselme.ozet() if hasattr(self, "yukselme") else None}
@@ -292,6 +293,7 @@ class Takipci:
             for sym in {x.sym for x in self.sade} & set(self.mumlar):
                 self._yuksek_isle(sym, dk - 1, self.sade)
             self.son_kapanan_dk = dk - 1
+            self._radar_guncelle(dk - 1)
             self._yukselme_degerlendir(dk)
         self._guncelle_fiyatlar()
         self._telegram()
@@ -356,9 +358,7 @@ class Takipci:
                 m.alpaca_ekle(int(t.timestamp() // 60), b["o"], b["h"], b["l"], b["c"], b["v"])
 
     def _alarmlari_al(self) -> None:
-        """TradingView'de tetiklenen 'yüksek: SİNYAL' alarmlarını siteye ekler (yuksek.TV_ALARM True ise)."""
-        if not Y.TV_ALARM:
-            return
+        """TradingView'de tetiklenen 'yüksek: SİNYAL' alarmlarını siteye ekler."""
         try:
             gelenler = A.bugunku_sinyaller(self.gun, self.port)
         except tv_cdp.TVError as e:
@@ -447,7 +447,7 @@ class Takipci:
             return []
 
     def _python_sinyal(self, sym: str, dk: int) -> None:
-        """Tüm piyasa: Python 'yüksek' kuralı (sistem/yuksek.py = pine/yuksek_gir2.pine, dengeli). Hisse başına günde 1 sinyal.
+        """Tüm piyasa: Python 'yüksek' kuralı (sistem/yuksek.py = pine/yuksek.pine). Hisse başına günde 1 sinyal.
         Siteye SADECE GİR olabilecekler eklenir: taze (≤ PENCERE_DK − 1 dk) ve sinyalde gün/saat şartı uygun."""
         if sym in self.py_bitti or any(x.sym == sym for x in self.yuksek):
             return
@@ -500,6 +500,30 @@ class Takipci:
         self.sade.append(x)
         log.info("🟠 SADE (kağıt) %s @ %.4g · gün %+.1f%% · geri çekilme %.4g", sym, x.al_fiyat, x.gun_degisim,
                  x.seviye)
+
+    def _radar_guncelle(self, dk: int) -> None:
+        """EARLY radar: bugün 'yüksek' sinyali henüz gelmemiş, gün aralığındaki hisselerde şart sayısı (sistem/radar.py).
+        Sadece liste — sinyal / GİR / Telegram değildir."""
+        sinyalli = {x.sym for x in self.yuksek} | self.py_bitti
+        satirlar = []
+        for sym, m in self.mumlar.items():
+            if sym in sinyalli or not m.bar:
+                continue
+            dks, o, h, l, c, v = m.diziler(dk)
+            if not len(c) or int(dks[-1]) < dk - 2:
+                continue                              # bu dakikada mum yok (sığ hisse) — eski mumla yanıltma
+            pc = self._onceki(sym, dks, c)
+            if not pc or (c[-1] / pc - 1) * 100 < Y.GUN_MIN:
+                continue
+            try:
+                r = RD.satir(sym, str(self.bilgi.get(sym, {}).get("description") or ""), dks, o, h, l, c, v, pc,
+                             self.gun_bas_dk)
+            except (ValueError, IndexError, FloatingPointError) as e:
+                log.warning("radar %s hesaplanamadı: %s", sym, e)
+                continue
+            if r is not None:
+                satirlar.append(r)
+        self.radar = RD.sirala(satirlar)
 
     def _onceki(self, sym: str, dks, c) -> float | None:
         return self.onceki.get(sym) or onceki_kapanis(dks, c, self.gun_bas_dk)
