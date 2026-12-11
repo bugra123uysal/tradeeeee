@@ -1,0 +1,50 @@
+GİR işlemleri: 1343  (maliyet %0.7 düşülmüş)
+
+1) ÇIKIŞ IZGARASI (ters risk/ödül dahil)
+ çıkış  ort  eğitim  sınav  kazan%   KF artı ay  en kötü %1
+ +5/−8 0.94    0.92   0.96   59.05 1.67   13/13       -8.76
+ +4/−8 1.06    1.07   1.04   63.51 1.84   13/13       -8.73
++5/−15 1.07    1.12   1.01   60.01 1.82   13/13      -15.70
+ +5/−5 0.77    0.71   0.85   56.59 1.53   13/13       -6.99
+ +4/−4 0.80    0.73   0.89   58.90 1.59   12/13       -6.18
+ +3/−3 0.65    0.62   0.68   59.94 1.52   13/13       -5.40
+ +6/−4 0.56    0.41   0.76   51.23 1.36   11/13       -6.21
+ +8/−4 0.44    0.31   0.60   48.70 1.27    9/13       -6.24
++10/−5 0.52    0.52   0.51   49.29 1.31   11/13       -7.17
+ +6/−3 0.45    0.31   0.64   48.03 1.29   11/13       -5.65
+ +8/−8 0.72    0.74   0.70   53.02 1.46   13/13       -8.76
+
+2) MAE / MFE  (MAE: girişten +5 hedefe kadar en derin düşüş)
+  kazananlar (n=793): MAE dilimleri
+mae
+(-100.0, -8.0]      0
+(-8.0, -6.0]       12
+(-6.0, -4.0]       47
+(-4.0, -3.0]       52
+(-3.0, -2.0]      102
+(-2.0, -1.0]      190
+(-1.0, 0.01]      390
+  kazananların hedefe varma süresi (dk) medyan 4, %75 13
+  kaybedenler (n=550): MFE (gün içi en iyi) dilimleri
+mfe
+(-100, 0]     37
+(0, 1]        89
+(1, 2]       100
+(2, 3]       115
+(3, 4]        84
+(4, 5]        71
+(5, 100]      54
+
+3) LİKİDİTE — sinyal öncesi 30 dk ortalama dakika dolar hacmi
+             n  dolar_dk_medyan   ort  eğitim  sınav  en_kotu_1
+likidite                                                       
+en düşük   336           749.14  1.10    0.99   1.22      -8.70
+düşük      336          1688.93  1.24    1.35   1.09      -9.45
+yüksek     335          3222.40  0.80    0.79   0.82      -8.82
+en yüksek  336          7994.86  0.62    0.54   0.71      -8.70
+
+4) SERMAYE (+5/−8, işlemler tarih sırasıyla, bileşik, çakışma yok sayıldı)
+ risk %  pozisyon % hesap  yıl sonu %  en büyük düşüş %  en uzun zarar serisi
+    0.5               6.2       118.9              -4.3                     8
+    1.0              12.5       373.9              -8.5                     8
+    2.0              25.0      2051.6             -16.4                     8

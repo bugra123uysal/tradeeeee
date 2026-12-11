@@ -246,6 +246,8 @@ function kartGuncelle(c, s, pencere) {
   const onc = oncelikYazi(s);
   if (onc) et.push(onc);
   if (s.karar && s.uzama) et.push("⚠ aşırı uzamış: " + s.uzama);  // sistem/yuksek.uzama (30 Kas 2026), eleme yapmaz
+  if (s.karar && s.dk_dolar != null)  // sistem/yuksek.dk_dolar (10 Ara 2026): pozisyon ≤ ~1 dk hacim, eleme yapmaz
+    et.push((s.dk_dolar < 1500 ? "⚠ ince · " : "") + "dakikada ~" + Math.round(s.dk_dolar).toLocaleString("tr-TR") + " $");
   if (s.mom5 != null) et.push("5 mum " + isaretli(s.mom5));
   if (s.hacim_kat != null) et.push("hacim " + s.hacim_kat.toFixed(1) + "x");
   if (s.kirmizi != null && s.dolum_dk != null) et.push("geri çekilmede kırmızı %" + Math.round(s.kirmizi * 100));
@@ -266,13 +268,22 @@ function kagitYazi(x) {
   return "kağıt: hata — " + (x.hata || "");
 }
 
+function kagitOzet(k) {
+  if (!k.acik) return "kapalı" + (k.durdu ? " (" + k.durdu + ")" : "");
+  const n = (k.islemler || []).length, kar = k.kar_usd ?? 0;
+  return n + " emir · " + (kar >= 0 ? "+" : "") + kar.toFixed(0) + " $";
+}
+
 function kuralYaz(k) {
   k = k || { gun_min: 5, gun_max: 40, mom: 2, hacim: 2, bbw: 3, gunluk_max: 1 };
   document.getElementById("kural").replaceChildren(
-    document.createTextNode("Sinyaller TradingView "), el("b", null, "hisse bulucu alarmlarından"),
-    document.createTextNode(" ve "), el("b", null, "Python tüm piyasa taramasından"),
-    document.createTextNode(" (gün > %5, fiyat 0,2–40 $, sadece GİR olabilecek sinyaller) gelir — aynı kural (Pine script yüksek: Swing 5dk AL'ı + gün değişimi %" + k.gun_min + "–" + k.gun_max + " + son 5 mumda ≥ +%" + k.mom +
-      " + MACD histogramı artıyor + VWAP üstü + hacim ≥ " + k.hacim + "× + Bollinger genişliği ≥ %" + k.bbw + " · hisse başına "),
+    document.createTextNode("Sinyaller "),
+    el("b", null, k.tv_alarm ? "TradingView alarmlarından ve Python tüm piyasa taramasından" : "Python tüm piyasa taramasından"),
+    document.createTextNode(" (gün > %5, fiyat 0,2–40 $, sadece GİR olabilecek sinyaller) gelir — kural “yüksek GİR 2”: " +
+      (k.tetik_sart ? "Swing 5dk AL'ı + " : "") + "gün değişimi %" + k.gun_min + "–" + k.gun_max + " + son 5 mumda ≥ +%" + k.mom +
+      " + MACD histogramı artıyor + VWAP üstü" + (k.hacim_sart === false ? "" : " + hacim ≥ " + k.hacim + "×") +
+      " + Bollinger genişliği ≥ %" + k.bbw + (k.atr_min != null ? " + ATR ≥ fiyatın %" + k.atr_min + "'i" : "") +
+      (k.sinyal_saat ? " · sinyal sadece " + k.sinyal_saat + " (NY) sonrası aranır" : "") + " · hisse başına "),
     el("b", null, "günde en çok " + k.gunluk_max + " sinyal"),
     document.createTextNode("). Sonra 30 dk içinde sinyal fiyatının %5 altına inerse "), el("b", null, "GERİ ÇEKİLME TAMAM — AL"),
     document.createTextNode(" — şartlar sağlanınca kart en üstteki GİRİLECEK HİSSELER bölümüne alınır. Çıkış yarı-yarı: yarısı +%" + (k.hedef1 ?? 5) +
@@ -280,7 +291,7 @@ function kuralYaz(k) {
       " "), el("b", null, "GİR sadece şu üçü sağlanınca:"),
     document.createTextNode(" sinyalde gün ≤ %" + (k.filtre_gun_max ?? 20) + " · sinyal " + (k.filtre_saat || "11:30") +
       " (NY) sonrası · sakin geri çekilme (sinyal ile alış arasındaki mumların en çok %" + Math.round((k.filtre_kirmizi_max ?? 0.43) * 100) +
-      "'i kırmızı). Diğerleri gri “ALMA” (ses/bildirim yok). 1 yıl testi: hepsi −%0,68 · seçilenler +%1,06 / +%0,99 (eğitim / sınav). Bilgi amaçlıdır, al-sat tavsiyesi değildir."));
+      "'i kırmızı). Diğerleri gri “ALMA” (ses/bildirim yok). 1 yıl testi (+5/−8 tam çıkışla): eski kural +%0,94 · yüksek GİR 2 +%1,16 (eğitim +%1,04 / sınav +%1,29, 13/13 ay artı). Bilgi amaçlıdır, al-sat tavsiyesi değildir."));
 }
 
 async function yenile() {
@@ -312,7 +323,8 @@ async function yenile() {
   document.getElementById("ozet").replaceChildren(...[
     ["Bugün yüksek sinyali", y.length], ["geri çekilme → AL", y.filter(x => x.dolum_dk != null).length], ["hedef", say("hedef")],
     ["stop", say("stop")], ["seans sonu", say("seans")], ["GİR", y.filter(girilecek).length], ["yarısı satıldı", say("yarim")], ["bekleyen", say("bekliyor")], ["geri çekilme olmadı", say("yok")], ["filtre: ALMA", y.filter(elendi).length],
-    ["kağıt hesap", kagit.acik ? (kagit.islemler || []).length + " emir · " + (kagit.kar_usd >= 0 ? "+" : "") + (kagit.kar_usd ?? 0).toFixed(0) + " $" : "kapalı" + (kagit.durdu ? " (" + kagit.durdu + ")" : "")],
+    ["kağıt hesap", kagitOzet(kagit)],
+    ["kağıt SADE (deneme)", (d.sade || []).length + " sinyal · " + kagitOzet(d.kagit_sade || { acik: false })],
   ].map(([t, n]) => { const s = el("span"); s.append(document.createTextNode(t + ": "), el("b", null, String(n))); return s; }));
 
   const goster = y.slice()

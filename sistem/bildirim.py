@@ -53,7 +53,15 @@ def gir_mesaji(x: G.GeriSinyal) -> str:
             + (f" (mumların %{x.kirmizi * 100:.0f}'i kırmızı)" if x.kirmizi is not None else "")
             + f"\n{oncelik_yazi(x)}"
             + (f"\n⚠ aşırı uzamış — {html.escape(x.uzama)}" if x.uzama else "")
+            + (f"\n{likidite_yazi(x)}" if x.dk_dolar is not None else "")
             + f"\n{kalite_yazi(x)} · kaynak: {'TradingView alarmı' if x.tur == 'TV' else 'Python tüm piyasa taraması'}")
+
+
+def likidite_yazi(x: G.GeriSinyal) -> str:
+    """Dakika dolar hacmi + önerilen en büyük pozisyon (sistem/yuksek.dk_dolar). Eleme yapmaz."""
+    d = x.dk_dolar or 0.0
+    ince = "⚠ ince " if d < Y.LIKIDITE_INCE else ""
+    return f"{ince}Likidite: dakikada ~{d:,.0f} $ · pozisyon en fazla ~{d * Y.LIKIDITE_POZ_KAT:,.0f} $"
 
 
 def oncelik_yazi(x: G.GeriSinyal) -> str:

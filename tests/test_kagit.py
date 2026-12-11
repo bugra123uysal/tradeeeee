@@ -6,6 +6,7 @@ import pytest
 
 from sistem import geri_al as G
 from sistem import kagit as K
+from sistem import yuksek as Y
 from sistem.liste_yenile import NY
 
 SIMDI_NY = datetime(2026, 11, 4, 10, 30, tzinfo=NY)
@@ -37,6 +38,7 @@ def hesap(tmp_path, monkeypatch):
     monkeypatch.setattr(K.KagitHesap, "_kota", lambda self, sym: (1.0, 1.01))
     monkeypatch.setenv("KAGIT_ACIK", "1")
     monkeypatch.setenv("KAGIT_USD", "1000")
+    monkeypatch.setattr(Y, "FILTRE_SAAT", None)   # sinyal gerçek saatle (time.time) kurulur — gün saatine bağlı kalmasın
     h = K.KagitHesap(tmp_path / "kagit.json")
     h.yukle("2026-11-04")
     return h, api

@@ -80,3 +80,13 @@ def test_gir_mesajinda_kalite_ve_kaynak():
                      dolum_fiyat=1.9, karar=True, kirmizi=0.25, obv_ustu=True, kijun_ustu=False)
     m = B.gir_mesaji(x)
     assert "Kalite B" in m and "OBV ✓" in m and "Kijun ✗" in m and "Python" in m
+
+
+def test_tv_alarmi_kapaliyken_alinmaz(monkeypatch):
+    """yüksek GİR 2'ye tam geçiş (11 Ara 2026): eski Pine alarmları GİR adayı olmaz, alarm kaydı hiç okunmaz."""
+    from sistem import devam_takip as D
+    t = _takipci(_dk("2026-11-06T12:40"), _dk("2026-11-06T12:42"))
+    monkeypatch.setattr(Y, "TV_ALARM", False)
+    monkeypatch.setattr(D.A, "bugunku_sinyaller", lambda *a, **k: (_ for _ in ()).throw(AssertionError("okundu")))
+    t._alarmlari_al()
+    assert t.yuksek == []

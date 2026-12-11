@@ -54,6 +54,7 @@ class GeriSinyal:
     kijun_ustu: bool | None = None    # kalite etiketi (karar anı): kapanış > Kijun-sen(26)
     atr_y: float | None = None        # 'yüksek' öncelik etiketi: sinyal mumunda ATR(14) / kapanış %
     uzama: str | None = None          # 'yüksek' aşırı uzama uyarısı (yuksek.uzama): '' yok, None bilinmiyor
+    dk_dolar: float | None = None     # 'yüksek' likidite bilgisi (yuksek.dk_dolar): sinyal öncesi ort. $/dk
 
     @property
     def hedef(self) -> float | None:

@@ -17,6 +17,7 @@ filtreler/devam_sinyaller.json
 filtreler/devam_sinyaller.tmp
 filtreler/gunluk_sinyaller.json
 filtreler/kagit.json
+filtreler/kagit_sade.json
 filtreler/telegram_gonderilen.json
 filtreler/liste_log.csv
 yedek/**/devam_sinyaller.json

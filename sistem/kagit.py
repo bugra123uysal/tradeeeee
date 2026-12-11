@@ -20,6 +20,7 @@ import time as _time
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, time
 from pathlib import Path
+from typing import Callable
 
 import requests
 
@@ -92,12 +93,15 @@ def _fiyat(p: float, yukari: bool = False) -> float:
 
 
 class KagitHesap:
-    def __init__(self, dosya: Path) -> None:
-        self.dosya = dosya
-        self.acik = os.getenv("KAGIT_ACIK", "1") == "1"
-        self.usd = _env_f("KAGIT_USD", 1000.0)
-        self.max_acik = int(_env_f("KAGIT_MAX_ACIK", 5))
-        self.gunluk_zarar = _env_f("KAGIT_GUNLUK_ZARAR_USD", 300.0)
+    def __init__(self, dosya: Path, turler: tuple[str, ...] = ("TV", "PY"), onek: str = "KAGIT",
+                 engel: Callable[[str], bool] | None = None) -> None:
+        """turler: hangi sinyal kaynaklarını işler · onek: ortam değişkeni öneki (KAGIT_SADE_USD gibi; yoksa KAGIT_*)
+        · engel(sym) True → o hisseye emir verme (aynı Alpaca hesabında iki işlem aynı hisseyi satmaya çalışmasın)."""
+        self.dosya, self.turler, self.engel = dosya, turler, engel
+        self.acik = os.getenv(f"{onek}_ACIK", os.getenv("KAGIT_ACIK", "1")) == "1"
+        self.usd = _env_f(f"{onek}_USD", _env_f("KAGIT_USD", 1000.0))
+        self.max_acik = int(_env_f(f"{onek}_MAX_ACIK", _env_f("KAGIT_MAX_ACIK", 5)))
+        self.gunluk_zarar = _env_f(f"{onek}_GUNLUK_ZARAR_USD", _env_f("KAGIT_GUNLUK_ZARAR_USD", 300.0))
         self.hedef = _env_f("KAGIT_HEDEF", Y.HEDEF1)
         self.hedef2 = _env_f("KAGIT_HEDEF2", Y.HEDEF2)
         self.stop = _env_f("KAGIT_STOP", G.STOP)
@@ -196,7 +200,10 @@ class KagitHesap:
         kayitli = {(x.sym, x.al_dk) for x in self.islemler}
         zarar = sum(x.kar_usd or 0 for x in self.islemler if x.durum == "kapandi")
         for s in sinyaller:
-            if (s.sym, s.al_dk) in kayitli or s.durum != "bekliyor" or s.tur not in ("TV", "PY"):
+            if (s.sym, s.al_dk) in kayitli or s.durum != "bekliyor" or s.tur not in self.turler:
+                continue
+            if self.engel is not None and self.engel(s.sym):
+                log.info("kağıt: %s atlandı (diğer kağıt işleminde açık)", s.sym)
                 continue
             if Y.alma_nedeni(s, None, dolum_var=False):   # gün > %20 veya sinyal 11:30'dan önce
                 continue                                  # (kırmızı oranı limit emir verilirken henüz bilinmiyor)
@@ -306,6 +313,10 @@ class KagitHesap:
             if dolan > 0:
                 x.satislar.append({"qty": dolan, "fiyat": float(o["filled_avg_price"]), "neden": neden})
             setattr(x, alan, None)
+
+    def aktif(self, sym: str) -> bool:
+        """Bu hesapta hissede açık emir / pozisyon var mı (diğer kağıt işleminin engeli)."""
+        return any(x.sym == sym and x.durum in ("emir", "doldu") for x in self.islemler)
 
     def _kapat(self, x: Islem) -> None:
         x.durum, x.cikis_zaman = "kapandi", _time.time()
