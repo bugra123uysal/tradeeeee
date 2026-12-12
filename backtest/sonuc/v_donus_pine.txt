@@ -1,0 +1,29 @@
+V Dönüşü (TradingView Pine, 12 Ara) — 1 yıl seçimsiz tüm piyasa, 5 dk, 04:00–20:00
+
+── PINE KURALI (dönüş mumu ile)
+  maliyet %0.6: n=1294  ort +1.13  medyan -0.60  kazanan %47  PF 1.34  eğitim +0.61 (687)  sınav +1.73 (607)  artı ay 10/13
+  maliyet %0.7: n=1294  ort +1.03  medyan -0.70  kazanan %47  PF 1.31  eğitim +0.51 (687)  sınav +1.63 (607)  artı ay 10/13
+  maliyet %1.0: n=1294  ort +0.73  medyan -1.00  kazanan %46  PF 1.21  eğitim +0.21 (687)  sınav +1.33 (607)  artı ay 8/13
+  çıkış: STOP 411, HEDEF 321, GÜN SONU 273, SÜRE 204, VERİ SONU 85
+  normal seans      : n= 642  ort +1.21  medyan -0.60  kazanan %48  PF 1.34  eğitim +0.61 (352)  sınav +1.94 (290)  artı ay 6/13
+  premarket/after   : n= 652  ort +0.86  medyan -0.75  kazanan %46  PF 1.28  eğitim +0.40 (335)  sınav +1.35 (317)  artı ay 9/13
+  <100k$ (son 35 dk): n= 257  ort +2.41  medyan +0.61  kazanan %53  PF 2.27  eğitim +2.71 (142)  sınav +2.04 (115)  artı ay 11/12
+  100k–1M$          : n= 404  ort +0.95  medyan -0.71  kazanan %47  PF 1.30  eğitim +0.78 (223)  sınav +1.15 (181)  artı ay 12/13
+  1M$+              : n= 633  ort +0.53  medyan -2.22  kazanan %44  PF 1.13  eğitim -0.65 (322)  sınav +1.76 (311)  artı ay 6/13
+  fiyat <1$         : n= 163  ort +2.03  medyan -0.45  kazanan %48  PF 1.73  eğitim +2.58 (60)  sınav +1.72 (103)  artı ay 9/12
+  fiyat 1–5$        : n= 545  ort +1.53  medyan -0.10  kazanan %50  PF 1.49  eğitim +0.73 (260)  sınav +2.25 (285)  artı ay 10/13
+  fiyat 5$+         : n= 586  ort +0.30  medyan -1.30  kazanan %44  PF 1.08  eğitim +0.01 (367)  sınav +0.79 (219)  artı ay 6/13
+  en iyi %2 hariç   : ort +0.73
+  warrant/unit hariç: n=1273  ort +1.06  medyan -0.70  kazanan %47  PF 1.32  eğitim +0.50 (676)  sınav +1.71 (597)  artı ay 10/13
+  SONRAKİ MUM AÇILIŞINDA GİRİŞ (canlıda alarmla gerçekçi):
+    tümü            : n=1250  ort +0.80  medyan -0.84  kazanan %46  PF 1.23  eğitim +0.21 (660)  sınav +1.47 (590)  artı ay 9/13
+    <100k$          : n= 219  ort +2.19  medyan +0.75  kazanan %53  PF 2.06  eğitim +2.50 (118)  sınav +1.83 (101)  artı ay 9/12
+    100k–1M$        : n= 399  ort +0.43  medyan -0.97  kazanan %44  PF 1.13  eğitim +0.20 (221)  sınav +0.71 (178)  artı ay 10/13
+    1M$+            : n= 632  ort +0.56  medyan -2.41  kazanan %44  PF 1.14  eğitim -0.62 (321)  sınav +1.79 (311)  artı ay 6/13
+    1M$+ ve 1$+     : n= 569  ort +0.40  medyan -2.45  kazanan %44  PF 1.10  eğitim -0.72 (304)  sınav +1.68 (265)  artı ay 6/13
+
+── tetik beklemeden (sadece kalıp)
+  maliyet %0.6: n=3162  ort +0.32  medyan -3.44  kazanan %43  PF 1.07  eğitim +0.25 (1669)  sınav +0.40 (1493)  artı ay 8/13
+  maliyet %0.7: n=3162  ort +0.22  medyan -3.54  kazanan %43  PF 1.05  eğitim +0.15 (1669)  sınav +0.30 (1493)  artı ay 7/13
+  maliyet %1.0: n=3162  ort -0.08  medyan -3.84  kazanan %42  PF 0.98  eğitim -0.15 (1669)  sınav +0.00 (1493)  artı ay 6/13
+
