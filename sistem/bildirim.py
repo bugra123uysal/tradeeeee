@@ -1,6 +1,7 @@
 """Telegram bildirimleri — sitedeki iki bölüm:
   * GİRİLECEK HİSSELER — TAMAM, ŞARTLAR SAĞLANIYOR, GİR  (yüksek sinyali geri çekilmede doldu, ALMA filtresine takılmadı)
   * Yükselme Adayları  (listeye yeni giren hisse · karar DEVAM ADAYI olunca)
+  * ERKEN SİNYAL      (her ilk 'yüksek' sinyali, filtreye takılsa da — sistem/erken.py; 13 Ara kullanıcı istedi)
 Aynı mesaj iki kez gitmesin diye gönderilenler gün gün dosyada tutulur (takipçi yeniden başlasa da)."""
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import time as _time
 from pathlib import Path
 from typing import Callable
 
+from . import erken as E
 from . import geri_al as G
 from . import yuksek as Y
 
@@ -136,3 +138,7 @@ class Bildirici:
             self._bir_kez(f"aday|{a.sym}", aday_mesaji(a, "🚀 Yükselme Adayı listeye girdi"))
             if a.karar == KARAR_DEVAM:
                 self._bir_kez(f"devam|{a.sym}", aday_mesaji(a, "✅ DEVAM ADAYI — şartlar sağlandı"))
+
+    def erken(self, liste: list[E.ErkenSinyal], simdi_dk: int) -> None:
+        for x in liste:
+            self._bir_kez(f"erken|{x.sym}|{x.al_dk}", E.mesaj(x) if E.taze(x, simdi_dk) else None)

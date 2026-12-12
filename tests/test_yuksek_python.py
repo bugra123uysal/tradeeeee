@@ -36,7 +36,7 @@ def _takipci(al_dk: int, son_dk: int, onceki: float = 2.0) -> Takipci:
     for d in range(al_dk - 40, son_dk + 1):
         m.alpaca_ekle(d, 2.2, 2.25, 2.15, 2.2, 1000)
     t.mumlar, t.yuksek, t.onceki, t.bilgi = {"NASDAQ:X": m}, [], {"NASDAQ:X": onceki}, {}
-    t.gun_bas_dk, t.py_bitti = al_dk - 300, set()
+    t.gun_bas_dk, t.py_bitti, t.erken = al_dk - 300, set(), []
     return t
 
 
@@ -47,6 +47,7 @@ def test_python_sinyali_taze_ve_uygunsa_eklenir(monkeypatch):
     monkeypatch.setattr(_time, "time", lambda: (al + 3) * 60.0)
     t._python_sinyal("NASDAQ:X", al + 2)
     assert len(t.yuksek) == 1 and t.yuksek[0].tur == "PY" and t.yuksek[0].seviye == round(2.2 * 0.95, 6)
+    assert len(t.erken) == 1 and t.erken[0].filtre == ""
 
 
 def test_python_sabah_sinyali_eklenmez(monkeypatch):
@@ -55,6 +56,7 @@ def test_python_sabah_sinyali_eklenmez(monkeypatch):
     monkeypatch.setattr(Y, "yuksek_sinyalleri", lambda dks, *a, **k: [int(np.searchsorted(dks, al))])
     t._python_sinyal("NASDAQ:X", al + 2)
     assert t.yuksek == [] and "NASDAQ:X" in t.py_bitti
+    assert len(t.erken) == 1 and "11:30" in t.erken[0].filtre      # GİR kartı yok ama ERKEN listesinde
 
 
 def test_python_eski_sinyal_eklenmez(monkeypatch):
@@ -72,6 +74,7 @@ def test_tv_alarmi_olan_hisseye_python_ikinci_sinyal_eklemez(monkeypatch):
     monkeypatch.setattr(Y, "yuksek_sinyalleri", lambda dks, *a, **k: [int(np.searchsorted(dks, al))])
     t._python_sinyal("NASDAQ:X", al + 2)
     assert len(t.yuksek) == 1 and t.yuksek[0].tur == "TV"
+    assert [e.sym for e in t.erken] == ["NASDAQ:X"]                 # TV alarmı olsa da ERKEN listesine girer
 
 
 def test_gir_mesajinda_kalite_ve_kaynak():

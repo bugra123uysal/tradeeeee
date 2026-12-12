@@ -57,3 +57,36 @@ def test_haber_yoksa_mesajda_yazar(tmp_path):
     b, giden = _bild(tmp_path)
     b.yukselme([YU.Aday("NASDAQ:WORX", karar="GEÇ", neden="Haber yok")])
     assert "Haber yok" in giden[0]
+
+
+# ── ERKEN SİNYAL (sistem/erken.py) ──
+from sistem import erken as E  # noqa: E402
+
+DK = 1_000_000
+
+
+def _erken(al_dk=DK - 2, filtre=""):
+    return E.ErkenSinyal("NASDAQ:CABO", "Cable One", al_dk, 2.0, 21.4, 1.9, filtre, SIMDI)
+
+
+def test_erken_taze_sinyal_bir_kez_gider(tmp_path):
+    b, giden = _bild(tmp_path)
+    b.erken([_erken()], DK); b.erken([_erken()], DK)
+    assert len(giden) == 1 and "YÜKSEK SİNYALİ: CABO" in giden[0] and "GİR adayı" in giden[0]
+
+
+def test_erken_filtre_disi_sinyal_de_gider_ve_uyarir(tmp_path):
+    b, giden = _bild(tmp_path)
+    b.erken([_erken(filtre="sinyal 08:30 — 11:30'dan önce")], DK)
+    assert len(giden) == 1 and "GİR olamaz" in giden[0] and "zararda" in giden[0]
+
+
+def test_erken_eski_sinyal_gitmez(tmp_path):
+    b, giden = _bild(tmp_path)
+    b.erken([_erken(al_dk=DK - 30)], DK)                 # yeniden başlatmada bulunan yarım saatlik sinyal
+    assert giden == []
+
+
+def test_erken_saat_ny_ve_tr():
+    al_dk = int(E.datetime(2026, 12, 11, 8, 30, tzinfo=E.NY).timestamp() // 60)
+    assert E.saat_yazi(al_dk) == "08:30 NY (16:30 TR)"

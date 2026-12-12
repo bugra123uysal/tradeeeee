@@ -32,17 +32,19 @@
   button { font: 600 13px var(--sans); color: var(--bg); background: var(--accent); border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
   button:hover { filter: brightness(1.15); }
   main { max-width: 1500px; margin: 0 auto; padding: 16px; }
-  .radar { margin: 0 0 28px; padding: 14px; border: 1px solid var(--accent); border-radius: 12px; background: var(--panel); }
-  .radar h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: .04em; color: var(--accent); }
-  .radar p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
-  .radar table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
-  .radar th { text-align: left; color: var(--muted); font-weight: 500; padding: 4px 8px; border-bottom: 1px solid var(--line); }
-  .radar td { padding: 5px 8px; border-bottom: 1px solid var(--line); }
-  .radar tr:hover td { background: var(--panel-2); }
-  .puan { display: inline-block; min-width: 34px; text-align: center; border-radius: 5px; padding: 1px 6px; font-weight: 700; }
-  .puan.p7 { background: var(--up); color: #062014; } .puan.p6 { background: var(--wait); color: #241a02; }
-  .puan.p5 { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
-  .radar .eksik { color: var(--muted); font-family: var(--sans); }
+  .erken { margin: 0 0 28px; padding: 14px; border: 1px solid var(--wait); border-radius: 12px; background: var(--panel); }
+  .erken h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: .04em; color: var(--wait); }
+  .erken p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .erken .kaydir { max-height: 420px; overflow-y: auto; }
+  .erken table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
+  .erken th { position: sticky; top: 0; background: var(--panel); text-align: left; color: var(--muted); font-weight: 500;
+    padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  .erken td { padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  .erken tr:hover td { background: var(--panel-2); }
+  .erken tr.yeni td { background: rgba(245,185,66,.12); }
+  .erken .aday { color: var(--wait); font-weight: 600; font-family: var(--sans); }
+  .erken .disi { color: var(--muted); font-family: var(--sans); }
+  .erken .art { color: var(--up); } .erken .eks { color: var(--down); }
   .kural { font-size: 14px; color: var(--muted); margin: 0 0 12px; line-height: 1.55; }
   .kural b { color: var(--text); font-weight: 500; }
   .ozet { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
@@ -108,12 +110,14 @@
     <h2 id="girBaslik">GİRİLECEK HİSSELER — TAMAM, ŞARTLAR SAĞLANIYOR, GİR</h2>
     <div id="gir"></div>
   </section>
-  <section id="radarBolum" class="radar" aria-labelledby="radarBaslik" hidden>
-    <h2 id="radarBaslik">RADAR — yüksek sinyaline yaklaşanlar</h2>
-    <p id="radarAcik"></p>
-    <table><thead><tr><th scope="col">hisse</th><th scope="col">fiyat</th><th scope="col">gün</th><th scope="col">şart</th>
-      <th scope="col">hacim</th><th scope="col">BB üstüne</th><th scope="col">eksik şartlar</th></tr></thead>
-      <tbody id="radar"></tbody></table>
+  <section id="erkenBolum" class="erken" aria-labelledby="erkenBaslik" hidden>
+    <h2 id="erkenBaslik">ERKEN SİNYAL — bugünkü bütün yüksek sinyalleri</h2>
+    <p>Tüm piyasada (premarket dahil) yüksek sinyali gelen her hisse, geldiği dakika burada ve Telegram'da. Filtreye takılanlar
+      da görünür. <b>“GİR adayı”</b> olmayanlarda (11:30 NY öncesi ya da gün > %20) almak 1 yıl testinde zararda — bilgi içindir;
+      GİR kararı yine yukarıdaki yeşil bölümdedir.</p>
+    <div class="kaydir"><table><thead><tr><th scope="col">saat</th><th scope="col">hisse</th><th scope="col">sinyal fiyatı</th>
+      <th scope="col">gün</th><th scope="col">şimdi</th><th scope="col">durum</th></tr></thead>
+      <tbody id="erken"></tbody></table></div>
   </section>
   <h2 class="alt-baslik">Tüm sinyaller</h2>
   <section id="kartlar" aria-label="yüksek sinyalleri"></section>
@@ -297,7 +301,7 @@ function kuralYaz(k) {
   document.getElementById("kural").replaceChildren(
     document.createTextNode("Sinyaller TradingView "), el("b", null, "hisse bulucu alarmlarından"),
     document.createTextNode(" ve "), el("b", null, "Python tüm piyasa taramasından"),
-    document.createTextNode(" (gün > %5, fiyat 0,2–40 $, sadece GİR olabilecek sinyaller) gelir — aynı kural (Pine script yüksek: Swing 5dk AL'ı + gün değişimi %" + k.gun_min + "–" + k.gun_max + " + son 5 mumda ≥ +%" + k.mom +
+    document.createTextNode(" (gün > %5, fiyat 0,2–40 $; her ilk sinyal ERKEN SİNYAL listesinde, GİR kartı sadece GİR olabileceklere) gelir — aynı kural (Pine script yüksek: Swing 5dk AL'ı + gün değişimi %" + k.gun_min + "–" + k.gun_max + " + son 5 mumda ≥ +%" + k.mom +
       " + MACD histogramı artıyor + VWAP üstü + hacim ≥ " + k.hacim + "× + Bollinger genişliği ≥ %" + k.bbw + " · hisse başına "),
     el("b", null, "günde en çok " + k.gunluk_max + " sinyal"),
     document.createTextNode("). Sonra 30 dk içinde sinyal fiyatının %5 altına inerse "), el("b", null, "GERİ ÇEKİLME TAMAM — AL"),
@@ -309,23 +313,19 @@ function kuralYaz(k) {
       "'i kırmızı). Diğerleri gri “ALMA” (ses/bildirim yok). 1 yıl testi: hepsi −%0,68 · seçilenler +%1,06 / +%0,99 (eğitim / sınav). Bilgi amaçlıdır, al-sat tavsiyesi değildir."));
 }
 
-function radarYaz(liste, kural) {
-  const tb = document.getElementById("radar");
-  const n = (kural?.sartlar || []).length || 7;
-  document.getElementById("radarAcik").textContent =
-    "Sinyal değildir, alım yapılmaz: bugün henüz yüksek sinyali gelmemiş, gün %5–20 aralığındaki hisselerde yüksek'in " + n +
-    " şartından en az " + (kural?.min_puan ?? 6) + "'sı şimdiden sağlanıyor. 1 yıl testi: bu hisselerde sonraki 30 dk'da yüksek sinyali gelme ihtimali ~%11–14 (normalde %2,7); GİR'lerin yarısı ~30 dk önce burada görünür. Radar hissesini hemen almak kârsız — GİR kartını bekle. Her dakika güncellenir.";
-  tb.replaceChildren(...liste.map(r => {
-    const tr = el("tr");
-    const p = el("span", "puan p" + Math.min(r.puan, 7), r.puan + "/" + n);
-    const td = (x) => { const t = el("td"); typeof x === "string" ? t.textContent = x : t.append(x); return t; };
-    tr.append(td(kisa(r.sym)), td(fmt(r.fiyat)), td(isaretli(r.gun, 1)), td(p),
-      td(r.hacim_kat != null ? r.hacim_kat.toFixed(1) + "×" : "—"),
-      td(r.bb_uzak != null ? (r.bb_uzak >= 0 ? "üstünde" : r.bb_uzak.toFixed(1) + "%") : "—"),
-      td(el("span", "eksik", (r.eksik || []).join(" · ") || "hepsi tamam")));
+function erkenYaz(liste) {
+  const td = (x, cls) => { const t = el("td", cls); typeof x === "string" ? t.textContent = x : t.append(x); return t; };
+  const simdi = Date.now() / 60000;
+  document.getElementById("erken").replaceChildren(...liste.map(r => {
+    const tr = el("tr", simdi - r.al_dk <= 10 ? "yeni" : null);
+    const fark = r.son != null ? (r.son / r.fiyat - 1) * 100 : null;
+    tr.append(td(r.saat || ""), td(el("b", null, kisa(r.sym))), td(fmt(r.fiyat)), td(isaretli(r.gun, 1)),
+      td(fark == null ? "—" : isaretli(fark, 1), fark == null ? null : fark >= 0 ? "art" : "eks"),
+      td(r.filtre ? "GİR olamaz — " + r.filtre : "GİR adayı — " + fmt(r.seviye) + " geri çekilme bekleniyor",
+         r.filtre ? "disi" : "aday"));
     return tr;
   }));
-  document.getElementById("radarBolum").hidden = liste.length === 0;
+  document.getElementById("erkenBolum").hidden = liste.length === 0;
 }
 
 async function yenile() {
@@ -350,7 +350,7 @@ async function yenile() {
   const kagit = d.kagit || { acik: false, islemler: [] };
   kagitMap = new Map((kagit.islemler || []).map(x => [x.sym + "_" + x.al_dk, x]));
   kuralYaz(d.yuksek_kural);
-  radarYaz(d.radar || [], d.radar_kural);
+  erkenYaz(d.erken || []);
   const pencere = d.yuksek_kural?.pencere_dk ?? 30;
 
   const y = d.yuksek || [];
