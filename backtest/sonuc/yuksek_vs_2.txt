@@ -1,0 +1,46 @@
+yüksek vs yüksek 2 (Pine kuralları birebir) + canlı GİR — 252 gün seçimsiz, maliyet %0,7
+
+                   sinyal işlem       ort       toplam     kazan%        PF    eğitim     sınav artı ay
+yüksek              31531  8150 -0.060669  -494.456258   60.06135   0.97824    0.0185 -0.168036    5/13
+yüksek 2            28981  2802  1.286746  3605.461923  65.167737  1.713274  1.264301  1.312604   12/13
+y2 premarket dahil  46263  6345  0.464964  2950.193716  61.150512  1.177875  0.544258  0.361371   11/13
+y2 09:30–11:30      21687  2853 -0.257167  -733.698497  57.903961  0.911727 -0.410847 -0.074614    7/13
+y2 sabah gün>20      5594  2963 -1.097768 -3252.686988  55.045562   0.73011 -0.882958 -1.390925    0/13
+GİR (canlı)         31531  1343  0.971976  1305.363996  59.493671  1.700545  0.981247  0.960426   13/13
+
+Likidite (sinyale kadar gün içi dolar hacmi):
+  yüksek       <1M$    işlem 5760  ort +0.17  eğitim +0.22  sınav +0.11  artı ay 9/13
+  yüksek       1–10M$  işlem 1934  ort -0.55  eğitim -0.46  sınav -0.70  artı ay 1/13
+  yüksek       10M$+   işlem  456  ort -0.86  eğitim -0.32  sınav -1.88  artı ay 4/12
+  yüksek 2     <1M$    işlem 2199  ort +1.58  eğitim +1.51  sınav +1.66  artı ay 13/13
+  yüksek 2     1–10M$  işlem  470  ort +0.47  eğitim +0.77  sınav +0.13  artı ay 8/13
+  yüksek 2     10M$+   işlem  133  ort -0.67  eğitim -1.09  sınav -0.18  artı ay 4/13
+  y2 premarket dahil <1M$    işlem 4818  ort +0.77  eğitim +0.83  sınav +0.71  artı ay 11/13
+  y2 premarket dahil 1–10M$  işlem 1234  ort -0.42  eğitim -0.20  sınav -0.71  artı ay 4/13
+  y2 premarket dahil 10M$+   işlem  293  ort -0.90  eğitim -0.74  sınav -1.14  artı ay 4/13
+  y2 09:30–11:30 <1M$    işlem 1753  ort +0.19  eğitim +0.01  sınav +0.40  artı ay 6/13
+  y2 09:30–11:30 1–10M$  işlem  722  ort -0.73  eğitim -0.71  sınav -0.75  artı ay 4/13
+  y2 09:30–11:30 10M$+   işlem  378  ort -1.45  eğitim -1.60  sınav -1.24  artı ay 2/13
+  y2 sabah gün>20 <1M$    işlem 1086  ort -0.83  eğitim -0.66  sınav -1.12  artı ay 1/13
+  y2 sabah gün>20 1–10M$  işlem 1163  ort -0.98  eğitim -0.55  sınav -1.47  artı ay 3/13
+  y2 sabah gün>20 10M$+   işlem  714  ort -1.71  eğitim -1.82  sınav -1.59  artı ay 1/13
+  GİR (canlı)  <1M$    işlem 1198  ort +0.95  eğitim +1.00  sınav +0.89  artı ay 13/13
+  GİR (canlı)  1–10M$  işlem  137  ort +1.20  eğitim +0.83  sınav +1.71  artı ay 11/13
+  GİR (canlı)  10M$+   işlem    8  ort +0.62  eğitim +1.16  sınav -0.27  artı ay 4/7
+
+Maliyet duyarlılığı ve uç işlemler:
+  yüksek               %1,0: -0.36  %1,5: -0.86  en iyi %2 hariç: -0.35  medyan +4.30
+  yüksek 2             %1,0: +0.99  %1,5: +0.49  en iyi %2 hariç: +1.06  medyan +4.30
+  y2 premarket dahil   %1,0: +0.16  %1,5: -0.34  en iyi %2 hariç: +0.13  medyan +4.30
+  y2 09:30–11:30       %1,0: -0.56  %1,5: -1.06  en iyi %2 hariç: -0.46  medyan +4.30
+  y2 sabah gün>20      %1,0: -1.40  %1,5: -1.90  en iyi %2 hariç: -1.62  medyan +4.30
+  GİR (canlı)          %1,0: +0.67  %1,5: +0.17  en iyi %2 hariç: +0.78  medyan +1.43
+
+GİR elemesi (yüksek'in günün ilk sinyali):  {'sabah': 17673, 'dolmadı': 10596, 'GİR': 1343, 'gün>20': 1133, 'kırmızı': 786}
+
+BÜYÜK KOŞUCULAR — gün içi tepe ≥ +%100 olan hisse-günler, ilk yüksek sinyali ne zaman/nerede geldi:
+  449 hisse-gün · sinyal anında gün medyan +%21 · gün tepesi medyan +%137 · sinyal saati medyan 8.93
+  sinyal 11:30 öncesi %84 · GİR'e kalan 3
+
+Yanılsama kontrolü — 'sinyal geldiği an alsam' kazancı gün tepesine göre değil, TÜM sinyallerde:
+  tüm yüksek sinyalleri: sinyalden sonra gün tepesine kalan medyan +%3.5 · ≥+%30 koşu oranı %5.0
