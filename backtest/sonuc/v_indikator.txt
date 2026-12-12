@@ -245,3 +245,83 @@ macd_yukari_kes       tepe_rsi>80 dip/tepe 262 0.21  54.58    0.23   0.19  7/13
 macd_kesmeden_don  s8/tepe  669 -1.74  37.67   -1.48  -2.04  3/13
 macd_kesmeden_don dip/tepe  669 -1.91  45.59   -1.89  -1.93  4/13
   likit t0 sonrası al: n=4442 · s8/tepe -1.11 · s8/+10 -1.08 · dip/tepe -0.71 · tam V %28.9
+
+== YARIM V — dalga dibinden (kapanış) sonra 15:59'a kadar en yüksek kapanış ne kadar sekti? ==
+  dipten ≥ +%10: %58.3 dalga
+  dipten ≥ +%20: %30.3 dalga
+  dipten ≥ +%25: %22.2 dalga
+  dipten ≥ +%35: %13.7 dalga
+  (tam V = eski tepe: %26.5) · sekme medyanı +%12.4
+
+== YARIM V hedefleri — t0 sonrası al (A) · hedef = alışta bilinen dip × (1+x) ==
+      cikis    n   ort  karli  egitim  sinav aylar
+  s8/dip+10 6272 -0.51  49.12   -0.43  -0.63  2/13
+dipS/dip+10 6272 -0.44  30.39   -0.37  -0.53  0/13
+  s8/dip+20 6588 -0.58  38.08   -0.39  -0.85  1/13
+dipS/dip+20 6588 -0.42  23.22   -0.29  -0.59  1/13
+  s8/dip+25 6618 -0.58  35.89   -0.35  -0.89  3/13
+dipS/dip+25 6618 -0.40  21.73   -0.24  -0.62  1/13
+  s8/dip+35 6639 -0.57  33.59   -0.30  -0.94  2/13
+dipS/dip+35 6639 -0.37  19.99   -0.18  -0.62  4/13
+
+== YARIM V hedefleri — her tetik (B), en iyi 30 ==
+          tetik       cikis    n   ort  karli  egitim  sinav aylar
+ supertrend_don   s8/dip+10   41  0.48  60.98   -0.21   3.33  6/10
+ supertrend_don dipS/dip+35  106  0.26  47.17   -0.43   1.95  6/12
+ supertrend_don dipS/dip+10   41  0.20  56.10   -0.56   3.36  6/10
+ supertrend_don dipS/dip+20   89 -0.03  50.56   -0.47   1.26  7/12
+       psar_don dipS/dip+35  897 -0.04  43.37    0.25  -0.59  6/13
+       psar_don dipS/dip+25  848 -0.23  45.99    0.00  -0.68  7/13
+    rsi_40_ustu   s8/dip+10 1331 -0.24  57.40   -0.37  -0.01  7/13
+    rsi_30_ustu dipS/dip+35  372 -0.24  34.95   -0.02  -0.65  6/13
+ supertrend_don   s8/dip+20   89 -0.25  50.56   -0.60   0.76  7/12
+     fisher_kes dipS/dip+35 5260 -0.26  38.42   -0.24  -0.28  6/13
+    rsi_40_ustu dipS/dip+10 1331 -0.26  49.89   -0.36  -0.10  4/13
+macd_yukari_kes dipS/dip+35 1204 -0.28  40.37   -0.04  -0.65  5/13
+    rsi_30_ustu   s8/dip+35  372 -0.30  41.13    0.01  -0.85  6/13
+     fisher_kes dipS/dip+25 5138 -0.32  41.28   -0.40  -0.20  4/13
+       psar_don   s8/dip+35  897 -0.33  40.25   -0.13  -0.70  5/13
+    rsi_30_ustu   s8/dip+20  352 -0.33  44.32   -0.21  -0.54  6/13
+       ao_yesil   s8/dip+10 3193 -0.34  60.10   -0.43  -0.21  4/13
+       ao_yesil dipS/dip+10 3193 -0.34  53.84   -0.44  -0.21  3/13
+    bb_alt_geri dipS/dip+10 1399 -0.35  44.32   -0.33  -0.37  2/13
+     fisher_kes dipS/dip+20 4976 -0.35  43.97   -0.45  -0.22  4/13
+     fisher_kes dipS/dip+10 3725 -0.36  53.77   -0.43  -0.26  1/13
+       psar_don   s8/dip+25  848 -0.37  44.34   -0.30  -0.49  5/13
+        tsi_kes dipS/dip+35 3668 -0.37  39.31   -0.27  -0.52  4/13
+   stochrsi_kes dipS/dip+35 5604 -0.38  32.76   -0.35  -0.42  3/13
+     fisher_kes   s8/dip+10 3725 -0.38  59.54   -0.50  -0.19  1/13
+    tenkan_ustu   s8/dip+10 2641 -0.38  61.30   -0.46  -0.26  2/13
+   stochrsi_kes   s8/dip+10 4474 -0.38  57.58   -0.44  -0.29  0/13
+    tenkan_ustu dipS/dip+10 2641 -0.38  57.78   -0.47  -0.25  1/13
+     fisher_kes   s8/dip+35 5260 -0.38  38.84   -0.41  -0.35  5/13
+        tsi_kes dipS/dip+10 2337 -0.39  56.18   -0.53  -0.17  1/13
+
+== YARIM V × durum (n ≥ 150, eğitim VE sınav > 0), en iyi 25 ==
+  geçen 71
+          tetik        durum       cikis   n  ort  karli  egitim  sinav aylar
+       psar_don   macd_ustte dipS/dip+35 176 0.91  52.84    1.42   0.32  8/13
+   stochrsi_kes       mfi<20 dipS/dip+35 327 0.79  38.23    0.32   1.66  9/13
+ willr_-80_ustu       wt<-53   s8/dip+20 169 0.72  50.30    0.90   0.38  8/12
+       hist_don       mfi<20 dipS/dip+35 329 0.71  39.21    0.29   1.46  8/13
+      stoch_kes       mfi<20 dipS/dip+35 323 0.68  38.39    0.46   1.07  9/13
+     fisher_kes       mfi<20 dipS/dip+35 313 0.66  41.85    0.22   1.41  8/13
+    rsi_40_ustu tenkan>kijun   s8/dip+10 435 0.62  66.44    0.64   0.60 10/13
+       hist_don       mfi<20   s8/dip+35 329 0.59  45.90    0.27   1.16  7/13
+    bb_alt_geri      obv>ema dipS/dip+35 263 0.55  36.50    0.69   0.34  7/13
+    tenkan_ustu       mfi<20 dipS/dip+35 266 0.52  41.35    0.08   1.35  6/13
+         wt_kes       rsi<30 dipS/dip+35 154 0.51  40.26    0.05   1.34  6/13
+   stochrsi_kes       mfi<20 dipS/dip+25 319 0.50  38.56    0.24   0.99  8/13
+   stochrsi_kes       mfi<20   s8/dip+35 327 0.48  44.65    0.32   0.79  8/13
+       hist_don       mfi<20 dipS/dip+20 321 0.48  41.43    0.07   1.23  9/13
+      stoch_kes       mfi<20 dipS/dip+20 313 0.47  40.89    0.23   0.91  9/13
+      yesil_mum       mfi<20 dipS/dip+35 351 0.47  34.19    0.05   1.20  7/13
+onceki_tepe_kir       mfi<20 dipS/dip+35 321 0.47  41.12    0.14   1.05  7/13
+    rsi_40_ustu   macd_ustte   s8/dip+10 205 0.45  67.32    0.87   0.04  8/12
+         wt_kes       mfi<20 dipS/dip+35 280 0.43  40.36    0.01   1.27  6/13
+       psar_don       rsi>50   s8/dip+25 174 0.40  48.85    0.63   0.03  8/13
+    rsi_40_ustu   sma50_ustu   s8/dip+10 292 0.40  63.70    0.53   0.22  8/13
+    bb_alt_geri      obv>ema   s8/dip+35 263 0.40  41.06    0.47   0.28  6/13
+ willr_-80_ustu       wt<-53 dipS/dip+20 169 0.39  44.38    0.50   0.18  7/12
+    rsi_40_ustu   ema9>ema20   s8/dip+10 472 0.39  65.04    0.47   0.28  9/13
+       hist_don       mfi<20   s8/dip+20 321 0.39  48.29    0.04   1.05  8/13

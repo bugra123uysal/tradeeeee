@@ -40,6 +40,7 @@ MALIYET = 0.7
 G_MIN, D = 20.0, 10.0
 BAS, SON_OLAY, KAPANIS = 9 * 60 + 35, 15 * 60, 15 * 60 + 55     # 5 dk mum BAŞLANGIÇ dakikaları
 TETIK_PENCERE = 12                                              # 12 mum = 60 dk
+SEKME = (10, 20, 25, 35)                                        # dipten % yükseliş hedefleri (yarım V)
 
 
 # ───────────────────────── gösterge yardımcıları ─────────────────────────
@@ -328,6 +329,11 @@ def islemler(o, h, l, c, j: int, P: float, dip: float, son: int) -> dict[str, fl
     out = {}
     for ad, st, hd in (("s8/tepe", e * 0.92, P), ("s8/+10", e * 0.92, e * 1.10), ("dip/tepe", min(dip * 0.99, e * 0.99), P)):
         out[ad] = cikis(o, h, l, c, j, e, st, hd, son) - MALIYET if hd > e else np.nan
+    for x in SEKME:                      # yarım V: hedef = alışta bilinen dip × (1 + x) (kullanıcı 12 Ara)
+        hd = dip * (1 + x / 100)
+        out[f"s8/dip+{x}"] = cikis(o, h, l, c, j, e, e * 0.92, hd, son) - MALIYET if hd > e * 1.005 else np.nan
+        out[f"dipS/dip+{x}"] = (cikis(o, h, l, c, j, e, min(dip * 0.99, e * 0.99), hd, son) - MALIYET
+                                if hd > e * 1.005 else np.nan)
     return out
 
 
@@ -362,9 +368,11 @@ def hisse_gun(x: pd.DataFrame, pc: float, gun: str, sym: str) -> tuple[list[dict
                 P = c[tb]
                 ileri = np.flatnonzero(c[t0 + 1:son + 1] >= P)
                 bitis = t0 + 1 + int(ileri[0]) if len(ileri) else son
+                dipc = t0 + int(np.argmin(c[t0:bitis + 1]))
+                sekme = float(c[dipc + 1:son + 1].max() / c[dipc] - 1) * 100 if dipc < son else 0.0
                 dolar = float((c[max(0, t0 - 5):t0 + 1] * v[max(0, t0 - 5):t0 + 1]).sum())
                 ortak = {"gun": gun, "sym": sym, "saat": dk[t0] / 60, "gun_deg": (P / pc - 1) * 100,
-                         "fiyat": float(c[t0]), "dolar30": dolar, "tam_v": bool(len(ileri))}
+                         "fiyat": float(c[t0]), "dolar30": dolar, "tam_v": bool(len(ileri)), "sekme": sekme}
                 durum = durumlar(g, o, h, l, c, v, tb, t0)
                 durum_satir.append(ortak | durum | islemler(o, h, l, c, t0 + 1, P, float(l[tb:t0 + 1].min()), son))
                 tet = tetik_dizileri(g, o, h, l, c, tb)
@@ -406,6 +414,7 @@ def gun_isle(args) -> tuple[list[dict], list[dict]]:
 
 # ───────────────────────── rapor ─────────────────────────
 CIK = ["s8/tepe", "s8/+10", "dip/tepe"]
+CIK_SEKME = [f"{a}/dip+{x}" for x in (10, 20, 25, 35) for a in ("s8", "dipS")]
 
 
 def ozet(x: pd.DataFrame, kol: str) -> dict:
@@ -420,7 +429,8 @@ def rapor(A: pd.DataFrame, B: pd.DataFrame) -> str:
            f"(gün ≥ %{G_MIN:.0f}, tepeden −%{D:.0f}) · NET % (maliyet {MALIYET})",
            f"Taban: tam V oranı %{A.tam_v.mean() * 100:.1f} · t0'dan sonra al: "
            + " · ".join(f"{k} {A[k].mean():+.2f}" for k in CIK), ""]
-    durum_kol = [k for k in A.columns if k not in ("gun", "sym", "saat", "gun_deg", "fiyat", "dolar30", "tam_v", *CIK)]
+    durum_kol = [k for k in A.columns if k not in ("gun", "sym", "saat", "gun_deg", "fiyat", "dolar30", "tam_v", "sekme",
+                                                *CIK, *CIK_SEKME)]
     out.append("== A) DURUM — t0'da doğru olunca V oranı ve t0 sonrası alış (s8/tepe) · yanlış olunca kıyas ==")
     rows = []
     for k in durum_kol:
@@ -483,6 +493,35 @@ def rapor(A: pd.DataFrame, B: pd.DataFrame) -> str:
     return "\n".join(out)
 
 
+def sekme_raporu(A: pd.DataFrame, B: pd.DataFrame) -> str:
+    out = ["", "== YARIM V — dalga dibinden (kapanış) sonra 15:59'a kadar en yüksek kapanış ne kadar sekti? =="]
+    for x in (10, 20, 25, 35):
+        out.append(f"  dipten ≥ +%{x}: %{(A.sekme >= x).mean() * 100:.1f} dalga")
+    out.append(f"  (tam V = eski tepe: %{A.tam_v.mean() * 100:.1f}) · sekme medyanı +%{A.sekme.median():.1f}")
+    out += ["", "== YARIM V hedefleri — t0 sonrası al (A) · hedef = alışta bilinen dip × (1+x) =="]
+    out.append(pd.DataFrame([{"cikis": k, **ozet(A.dropna(subset=[k]), k)} for k in CIK_SEKME]).round(2).to_string(index=False))
+    out += ["", "== YARIM V hedefleri — her tetik (B), en iyi 30 =="]
+    rows = [{"tetik": t, "cikis": k, **ozet(x.dropna(subset=[k]), k)} for t, x in B.groupby("tetik") for k in CIK_SEKME]
+    out.append(pd.DataFrame(rows).sort_values("ort", ascending=False).head(30).round(2).to_string(index=False))
+    out += ["", "== YARIM V × durum (n ≥ 150, eğitim VE sınav > 0), en iyi 25 =="]
+    rows = []
+    for t, x in B.groupby("tetik"):
+        for d_ in [c for c in B.columns if c.startswith("d_")]:
+            y = x[x[d_]]
+            for k in CIK_SEKME:
+                z = y.dropna(subset=[k])
+                if len(z) < 150:
+                    continue
+                r = ozet(z, k)
+                if r["egitim"] > 0 and r["sinav"] > 0:
+                    rows.append({"tetik": t, "durum": d_[2:], "cikis": k, **r})
+    kom = pd.DataFrame(rows)
+    out.append(f"  geçen {len(kom)}")
+    if len(kom):
+        out.append(kom.sort_values("ort", ascending=False).head(25).round(2).to_string(index=False))
+    return "\n".join(out)
+
+
 def likit_kontrol(A: pd.DataFrame, B: pd.DataFrame) -> str:
     out = ["", "== Likidite kontrolü (son 30 dk ≥ 1M$) — tüm tetikler, s8/tepe ve dip/tepe =="]
     Bl = B[B.dolar30 >= 1e6]
@@ -511,7 +550,7 @@ def main() -> None:
                     print(f"{n}/{len(dosyalar)} gün · {len(a_all)} dalga", flush=True)
         A, B = pd.DataFrame(a_all), pd.DataFrame(b_all)
         pd.to_pickle((A, B), ONB)
-    txt = rapor(A, B) + "\n" + likit_kontrol(A, B)
+    txt = rapor(A, B) + "\n" + likit_kontrol(A, B) + "\n" + sekme_raporu(A, B)
     RAPOR.write_text(txt, encoding="utf-8")
     print(txt)
 
