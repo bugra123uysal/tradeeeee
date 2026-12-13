@@ -548,11 +548,8 @@ def main() -> None:
              a.web_port, Y.FILTRE_GUN_MAX, _saat_yazi(Y.FILTRE_SAAT), Y.FILTRE_KIRMIZI_MAX)
     t = Takipci(a.port)
     close = todays_close(datetime.now(NY).date())
-    from .video_ekran import EkranAlici
-    ekran = EkranAlici(a.web_port)                 # günün videosu için site ekran görüntüleri
     while True:
         now = datetime.now(NY)
-        ekran.kontrol(now)
         s = session_for(now, close)
         if s is None and (close is None or now.time() >= close):
             log.info("seans bitti / işlem günü değil — çıkılıyor")
